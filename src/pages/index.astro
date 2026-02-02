@@ -9,9 +9,100 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Under Construction</title>
+		<style>
+			@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Space+Mono:wght@400;700&display=swap");
+
+			:root {
+				--ink: #111014;
+				--paper: #f7f3ec;
+				--sun: #ffb300;
+				--steel: #2f3b46;
+				--shadow: rgba(12, 11, 18, 0.12);
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				font-family: "Unbounded", "Trebuchet MS", sans-serif;
+				color: var(--ink);
+				background:
+					radial-gradient(900px 500px at 10% 0%, #ffe3a8 0%, transparent 60%),
+					linear-gradient(135deg, #f6f2ea 0%, #efe7dc 70%, #f5efe5 100%);
+				min-height: 100vh;
+				display: grid;
+				place-items: center;
+				padding: 40px 18px 64px;
+			}
+
+			.site {
+				width: min(820px, 100%);
+				display: grid;
+				gap: 20px;
+			}
+
+			.hero {
+				display: grid;
+				gap: 16px;
+				padding: 34px;
+				border-radius: 22px;
+				background: rgba(255, 255, 255, 0.75);
+				box-shadow: 0 18px 40px var(--shadow);
+				border: 1px solid rgba(12, 11, 18, 0.08);
+			}
+
+			.hero h1 {
+				font-size: 45px;
+				letter-spacing: 0.02em;
+				margin: 0;
+			}
+
+			.hero p {
+				margin: 0;
+				font-size: clamp(1rem, 1.6vw, 1.3rem);
+				font-family: "Space Mono", "Courier New", monospace;
+				color: rgba(12, 11, 18, 0.75);
+				line-height: 1.6;
+			}
+
+			.badges {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+
+			.badge {
+				border-radius: 999px;
+				padding: 8px 12px;
+				font-size: 0.85rem;
+				font-weight: 500;
+				letter-spacing: 0.04em;
+				background: var(--steel);
+				color: var(--paper);
+				box-shadow: 0 10px 20px var(--shadow);
+			}
+
+			.badge.sun {
+				background: var(--sun);
+				color: var(--ink);
+			}
+		</style>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<main class="site">
+			<section class="hero">
+				<h1>We’re building our site.</h1>
+				<p>
+					Our site is under construction, just like the projects we'll be doing for you! While we finish it up, check out our socials!
+				</p>
+				<div class="badges">
+					<span class="badge">Construction Company</span>
+					<span class="badge sun">Under Construction</span>
+				</div>
+			</section>
+		</main>
 	</body>
 </html>
