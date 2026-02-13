@@ -1,0 +1,590 @@
+---
+const {
+	title = "Terry Construction",
+	description = "Simple, elegant construction services for residential and light commercial projects.",
+} = Astro.props;
+
+const nav = [
+	{ href: "/", label: "Home" },
+	{ href: "/about", label: "About" },
+	{ href: "/services", label: "Services" },
+	{ href: "/projects", label: "Projects" },
+	{ href: "/contact", label: "Contact" },
+];
+
+const normalizePath = (path) =>
+	path.endsWith("/") && path.length > 1 ? path.slice(0, -1) : path;
+const currentPath = Astro.url.pathname;
+const normalizedPath = normalizePath(currentPath);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<style is:global>
+			@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap");
+
+			:root {
+				--ink: #1e252c;
+				--paper: #f3f1ec;
+				--surface: #ffffff;
+				--accent: #c83131;
+				--accent-dark: #9f2424;
+				--header: #212a31;
+				--muted: #5d6771;
+				--border: #ccd2d7;
+				--soft: #ece9e2;
+				--radius-sm: 4px;
+				--radius-md: 6px;
+				--heading-font: "Barlow Condensed", "Arial Narrow", "Franklin Gothic Medium",
+					sans-serif;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				font-family: "Barlow", "Trebuchet MS", sans-serif;
+				color: var(--ink);
+				background: var(--paper);
+				line-height: 1.6;
+			}
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			img {
+				max-width: 100%;
+				display: block;
+			}
+
+			.page {
+				min-height: 100vh;
+				display: flex;
+				flex-direction: column;
+			}
+
+			.site-header {
+				background: var(--header);
+				color: var(--surface);
+				padding: 18px clamp(20px, 6vw, 92px);
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 22px;
+				position: sticky;
+				top: 0;
+				z-index: 20;
+				border-bottom: 4px solid var(--accent);
+			}
+
+			.brand {
+				display: flex;
+				align-items: center;
+				flex-shrink: 0;
+			}
+
+			.brand img {
+				height: 56px;
+				width: auto;
+			}
+
+			.nav {
+				display: flex;
+				gap: 20px;
+				flex-wrap: wrap;
+				align-items: center;
+			}
+
+			.nav a {
+				font-family: var(--heading-font);
+				font-size: 0.95rem;
+				color: rgba(255, 255, 255, 0.78);
+				padding: 8px 0;
+				border-bottom: 2px solid transparent;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				transition: color 0.15s ease, border-color 0.15s ease;
+			}
+
+			.nav a:hover {
+				color: var(--surface);
+				border-color: rgba(255, 255, 255, 0.45);
+			}
+
+			.nav a.is-active {
+				color: var(--surface);
+				border-color: var(--accent);
+			}
+
+			.header-cta {
+				background: var(--accent);
+				color: var(--surface);
+				padding: 10px 16px;
+				border: 1px solid var(--accent);
+				border-radius: var(--radius-sm);
+				font-family: var(--heading-font);
+				font-weight: 600;
+				font-size: 0.95rem;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				transition: background 0.15s ease, border-color 0.15s ease;
+			}
+
+			.header-cta:hover {
+				background: var(--accent-dark);
+				border-color: var(--accent-dark);
+			}
+
+			main {
+				flex: 1;
+				width: min(1160px, calc(100% - 40px));
+				margin: 0 auto;
+				padding: 0 0 72px;
+				display: flex;
+				flex-direction: column;
+				gap: 64px;
+			}
+
+			section {
+				display: grid;
+				gap: 22px;
+			}
+
+			.hero-banner {
+				align-items: end;
+				min-height: clamp(360px, 48vw, 620px);
+				padding: clamp(28px, 5vw, 58px) 0;
+				width: 100vw;
+				margin-left: calc(50% - 50vw);
+				margin-right: calc(50% - 50vw);
+				background-size: cover;
+				background-position: center;
+				background-repeat: no-repeat;
+			}
+
+			.hero-content {
+				width: min(1160px, calc(100% - 40px));
+				margin: 0 auto;
+				max-width: none;
+				gap: 12px;
+			}
+
+			.hero-banner .eyebrow {
+				color: #f2c28d;
+			}
+
+			.hero-banner h1,
+			.hero-banner .lead {
+				color: #ffffff;
+			}
+
+			.hero-banner p {
+				color: rgba(255, 255, 255, 0.92);
+			}
+
+			.hero-banner .highlight {
+				color: #ffffff;
+				border-left: 1px solid rgba(255, 255, 255, 0.45);
+			}
+
+			.hero-banner .btn.secondary {
+				background: rgba(255, 255, 255, 0.08);
+				border-color: rgba(255, 255, 255, 0.34);
+				color: #ffffff;
+			}
+
+			.hero-banner .btn.secondary:hover {
+				background: rgba(255, 255, 255, 0.16);
+				border-color: rgba(255, 255, 255, 0.48);
+			}
+
+			.eyebrow {
+				text-transform: uppercase;
+				letter-spacing: 0.16em;
+				font-size: 0.75rem;
+				color: var(--accent);
+				font-weight: 700;
+			}
+
+			h1,
+			h2,
+			h3 {
+				font-family: var(--heading-font);
+				margin: 0;
+				line-height: 1.05;
+				letter-spacing: 0.02em;
+				color: var(--ink);
+			}
+
+			h1 {
+				font-size: clamp(2.4rem, 5vw, 3.5rem);
+			}
+
+			h2 {
+				font-size: clamp(1.9rem, 4vw, 2.7rem);
+			}
+
+			h3 {
+				font-size: 1.35rem;
+			}
+
+			p {
+				margin: 0;
+				color: var(--muted);
+			}
+
+			.lead {
+				font-size: 1.08rem;
+				color: #2f3740;
+			}
+
+			.button-row {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+			}
+
+			.btn {
+				padding: 11px 18px;
+				border-radius: var(--radius-sm);
+				font-weight: 600;
+				font-size: 0.9rem;
+				letter-spacing: 0.05em;
+				text-transform: uppercase;
+				border: 1px solid transparent;
+				transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+			}
+
+			.btn.primary {
+				background: var(--accent);
+				color: var(--surface);
+				border-color: var(--accent);
+			}
+
+			.btn.primary:hover {
+				background: var(--accent-dark);
+				border-color: var(--accent-dark);
+			}
+
+			.btn.secondary {
+				background: var(--surface);
+				color: var(--ink);
+				border-color: var(--border);
+			}
+
+			.btn.secondary:hover {
+				border-color: var(--accent);
+				/* color: var(--accent); */
+			}
+
+			.grid {
+				display: grid;
+				gap: 18px;
+			}
+
+			.grid.two {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.grid.three {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+
+			.card {
+				background: var(--surface);
+				padding: 22px;
+				border-radius: var(--radius-sm);
+				border: 1px solid var(--border);
+				border-left: 1px solid var(--border);
+				display: grid;
+				gap: 14px;
+			}
+
+			.card .pill {
+				display: inline-flex;
+				align-items: center;
+				padding: 4px 10px;
+				border-radius: var(--radius-sm);
+				border: 1px solid var(--accent);
+				background: transparent;
+				color: var(--accent);
+				font-size: 0.75rem;
+				font-weight: 700;
+				font-family: var(--heading-font);
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+			}
+
+			.mockup {
+				position: relative;
+				background:
+					linear-gradient(90deg, rgba(30, 37, 44, 0.06) 1px, transparent 1px),
+					linear-gradient(180deg, rgba(30, 37, 44, 0.06) 1px, transparent 1px),
+					#f7f5f1;
+				background-size: 24px 24px;
+				border-radius: var(--radius-sm);
+				border: 1px solid var(--border);
+				border-left: 1px solid var(--border);
+				min-height: 200px;
+				display: grid;
+				place-items: center;
+				text-align: center;
+				color: #68727c;
+				font-weight: 600;
+				padding: 18px;
+			}
+
+			.mockup::after {
+				content: attr(data-label);
+				font-size: 0.8rem;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				font-family: var(--heading-font);
+			}
+
+			.section-title {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+
+			.stats {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 12px;
+			}
+
+			.stat {
+				padding: 16px;
+				background: var(--surface);
+				border-radius: var(--radius-sm);
+				border: 1px solid var(--border);
+				border-top: 3px solid var(--accent);
+			}
+
+			.stat strong {
+				font-family: var(--heading-font);
+				font-size: 1.5rem;
+				line-height: 1;
+				color: var(--ink);
+				display: block;
+				letter-spacing: 0.03em;
+			}
+
+			.split {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 32px;
+				align-items: start;
+			}
+
+			.highlight {
+				border-left: 1px solid var(--border);
+				padding-left: 14px;
+				color: #2f3740;
+			}
+
+			.content-split {
+				align-items: stretch;
+			}
+
+			.content-list {
+				padding: 20px;
+				border: 1px solid var(--border);
+				border-radius: var(--radius-sm);
+				background: var(--surface);
+			}
+
+			.content-list .list-item {
+				padding: 12px 0;
+				border-bottom: 1px solid var(--border);
+			}
+
+			.content-list .list-item:last-child {
+				padding-bottom: 0;
+				border-bottom: 0;
+			}
+
+			.section-photo {
+				min-height: 320px;
+				border: 1px solid var(--border);
+				border-radius: var(--radius-sm);
+				background-size: cover;
+				background-position: center;
+				background-repeat: no-repeat;
+			}
+
+			.list {
+				display: grid;
+				gap: 12px;
+			}
+
+			.list-item {
+				display: grid;
+				grid-template-columns: auto 1fr;
+				gap: 12px;
+				align-items: flex-start;
+			}
+
+			.list-item span {
+				color: var(--accent);
+				font-family: var(--heading-font);
+				font-size: 1.05rem;
+				letter-spacing: 0.05em;
+			}
+
+			.site-footer {
+				padding: 24px clamp(20px, 6vw, 92px) 34px;
+				border-top: 2px solid var(--border);
+				background: var(--surface);
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 14px;
+				color: var(--muted);
+				font-size: 0.95rem;
+			}
+
+			.site-footer .accent {
+				color: var(--ink);
+				font-weight: 600;
+			}
+
+			.form {
+				display: grid;
+				gap: 14px;
+				max-width: 780px;
+			}
+
+			.input {
+				display: grid;
+				gap: 6px;
+				font-size: 0.9rem;
+				color: #2e3640;
+				font-weight: 500;
+			}
+
+			.input input,
+			.input textarea,
+			.input select {
+				padding: 12px 14px;
+				border-radius: var(--radius-sm);
+				border: 1px solid var(--border);
+				font-family: inherit;
+				font-size: 0.95rem;
+				background: var(--surface);
+				color: var(--ink);
+				transition: border-color 0.15s ease, box-shadow 0.15s ease;
+			}
+
+			.input input:focus-visible,
+			.input textarea:focus-visible,
+			.input select:focus-visible,
+			.btn:focus-visible,
+			.header-cta:focus-visible,
+			.nav a:focus-visible {
+				outline: none;
+				border-color: var(--accent);
+				box-shadow: 0 0 0 2px rgba(200, 121, 49, 0.25);
+			}
+
+			.input textarea {
+				min-height: 140px;
+				resize: vertical;
+			}
+
+			.tag {
+				font-size: 0.75rem;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--accent);
+				font-weight: 700;
+			}
+
+			@media (max-width: 980px) {
+				.grid.three,
+				.grid.two,
+				.split,
+				.stats {
+					grid-template-columns: 1fr;
+				}
+
+				.site-header {
+					flex-direction: column;
+					align-items: flex-start;
+					padding: 16px 20px;
+				}
+
+				.nav {
+					gap: 14px;
+				}
+
+				main {
+					width: min(1160px, calc(100% - 30px));
+					padding: 0 0 56px;
+					gap: 54px;
+				}
+
+				.hero-banner {
+					min-height: 420px;
+				}
+
+				.hero-content {
+					width: min(1160px, calc(100% - 30px));
+				}
+
+				.section-photo {
+					min-height: 260px;
+				}
+			}
+
+			#Terry\ Construction\ —\ Home-container {
+				padding-top: 0px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="page">
+			<header class="site-header">
+				<div class="brand">
+					<img src="/TerryBuiltWhite.png" alt="Terry Built" />
+				</div>
+				<nav class="nav" aria-label="Primary">
+					{nav.map((item) => (
+						<a
+							class={normalizedPath === normalizePath(item.href) ? "is-active" : ""}
+							href={item.href}
+						>
+							{item.label}
+						</a>
+					))}
+				</nav>
+				<a class="header-cta" href="/contact">Let's Talk</a>
+			</header>
+			<main id={`${title}-container`}>
+				<slot />
+			</main>
+			<footer class="site-footer">
+				<span>© 2026 Terry Built LLC.</span>
+				<span>
+					Ready to start? <span class="accent"><a href="mailto:terrybuiltllc@gmail.com">terrybuiltllc@gmail.com</a></span>
+				</span>
+			</footer>
+		</div>
+	</body>
+</html>
