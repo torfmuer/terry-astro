@@ -16,6 +16,8 @@ const normalizePath = (path) =>
 	path.endsWith("/") && path.length > 1 ? path.slice(0, -1) : path;
 const currentPath = Astro.url.pathname;
 const normalizedPath = normalizePath(currentPath);
+const contactPhoneText = "(555) 010-2400";
+const contactPhoneHref = "tel:+15550102400";
 ---
 
 <!doctype html>
@@ -145,6 +147,170 @@ const normalizedPath = normalizePath(currentPath);
 			.header-cta:hover {
 				background: var(--accent-dark);
 				border-color: var(--accent-dark);
+			}
+
+			.mobile-header,
+			.mobile-menu,
+			.mobile-menu-backdrop {
+				display: none;
+			}
+
+			body.mobile-menu-open {
+				overflow: hidden;
+			}
+
+			.mobile-menu-toggle {
+				border: 1px solid rgba(255, 255, 255, 0.32);
+				background: transparent;
+				width: 42px;
+				height: 42px;
+				border-radius: var(--radius-sm);
+				display: grid;
+				align-content: center;
+				gap: 5px;
+				padding: 0 9px;
+				cursor: pointer;
+			}
+
+			.mobile-menu-toggle span {
+				display: block;
+				height: 2px;
+				width: 100%;
+				background: var(--surface);
+				transition: transform 0.18s ease, opacity 0.18s ease;
+			}
+
+			.mobile-menu-toggle.is-open span:nth-child(1) {
+				transform: translateY(7px) rotate(45deg);
+			}
+
+			.mobile-menu-toggle.is-open span:nth-child(2) {
+				opacity: 0;
+			}
+
+			.mobile-menu-toggle.is-open span:nth-child(3) {
+				transform: translateY(-7px) rotate(-45deg);
+			}
+
+			.mobile-phone-icon {
+				display: grid;
+				place-items: center;
+				width: 42px;
+				height: 42px;
+				border-radius: var(--radius-sm);
+				border: 1px solid rgba(255, 255, 255, 0.32);
+				background: rgba(255, 255, 255, 0.08);
+				color: var(--surface);
+			}
+
+			.mobile-menu-backdrop {
+				position: fixed;
+				inset: 0;
+				background: rgba(20, 25, 30, 0.55);
+				z-index: 40;
+			}
+
+			.mobile-menu {
+				position: fixed;
+				inset: 0 auto 0 0;
+				width: min(82vw, 320px);
+				height: 100dvh;
+				background: #1b232a;
+				color: var(--surface);
+				padding: 14px 18px 20px;
+				flex-direction: column;
+				gap: 12px;
+				transform: translateX(-100%);
+				transition: transform 0.2s ease;
+				z-index: 45;
+				border-right: 1px solid rgba(255, 255, 255, 0.16);
+			}
+
+			.mobile-menu-head {
+				display: flex;
+				justify-content: flex-end;
+				align-items: center;
+				padding-bottom: 8px;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+			}
+
+			.mobile-menu-close {
+				width: 40px;
+				height: 40px;
+				border-radius: var(--radius-sm);
+				border: 1px solid rgba(255, 255, 255, 0.32);
+				background: rgba(255, 255, 255, 0.08);
+				color: #ffffff;
+				font-family: var(--heading-font);
+				font-size: 0.95rem;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				line-height: 1;
+				display: grid;
+				place-items: center;
+				cursor: pointer;
+				transition: background 0.15s ease, border-color 0.15s ease;
+			}
+
+			.mobile-menu-close:hover {
+				background: rgba(200, 49, 49, 0.2);
+				border-color: rgba(200, 49, 49, 0.9);
+			}
+
+			.mobile-menu.is-open {
+				transform: translateX(0);
+			}
+
+			.mobile-menu-nav {
+				display: grid;
+				gap: 2px;
+			}
+
+			.mobile-menu-nav a {
+				font-family: var(--heading-font);
+				font-size: 1rem;
+				letter-spacing: 0.07em;
+				text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.82);
+				padding: 10px 4px;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+			}
+
+			.mobile-menu-nav a.is-active,
+			.mobile-menu-nav a:hover {
+				color: #ffffff;
+				border-bottom-color: rgba(200, 49, 49, 0.85);
+			}
+
+			.mobile-menu-cta {
+				border: 1px solid #b42a2a;
+				border-radius: var(--radius-sm);
+				padding: 14px;
+				display: grid;
+				gap: 2px;
+				margin-top: auto;
+				background: linear-gradient(135deg, #cf3737 0%, #9d2525 100%);
+				box-shadow: 0 12px 22px rgba(10, 12, 14, 0.24);
+			}
+
+			.mobile-menu-cta span {
+				font-size: 0.72rem;
+				letter-spacing: 0.13em;
+				text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.84);
+				font-weight: 700;
+			}
+
+			.mobile-menu-cta strong {
+				font-family: var(--heading-font);
+				font-size: 1.35rem;
+				letter-spacing: 0.04em;
+				color: #ffffff;
+				line-height: 1.1;
+			}
+
+			.mobile-menu-cta:hover {
+				background: linear-gradient(135deg, #ba2f2f 0%, #8d1f1f 100%);
 			}
 
 			main {
@@ -497,7 +663,12 @@ const normalizedPath = normalizePath(currentPath);
 			.input select:focus-visible,
 			.btn:focus-visible,
 			.header-cta:focus-visible,
-			.nav a:focus-visible {
+			.nav a:focus-visible,
+			.mobile-menu-toggle:focus-visible,
+			.mobile-menu-close:focus-visible,
+			.mobile-phone-icon:focus-visible,
+			.mobile-menu-nav a:focus-visible,
+			.mobile-menu-cta:focus-visible {
 				outline: none;
 				border-color: var(--accent);
 				box-shadow: 0 0 0 2px rgba(200, 121, 49, 0.25);
@@ -525,13 +696,39 @@ const normalizedPath = normalizePath(currentPath);
 				}
 
 				.site-header {
-					flex-direction: column;
-					align-items: flex-start;
-					padding: 16px 20px;
+					display: none;
 				}
 
-				.nav {
-					gap: 14px;
+				.mobile-header {
+					position: sticky;
+					top: 0;
+					z-index: 35;
+					background: var(--header);
+					color: var(--surface);
+					padding: 10px 14px;
+					display: grid;
+					grid-template-columns: auto 1fr auto;
+					align-items: center;
+					gap: 12px;
+					border-bottom: 4px solid var(--accent);
+				}
+
+				.mobile-brand {
+					display: flex;
+					justify-content: center;
+				}
+
+				.mobile-brand img {
+					height: 44px;
+					width: auto;
+				}
+
+				.mobile-menu {
+					display: flex;
+				}
+
+				body.mobile-menu-open .mobile-menu-backdrop {
+					display: block;
 				}
 
 				main {
@@ -542,6 +739,7 @@ const normalizedPath = normalizePath(currentPath);
 
 				.hero-banner {
 					min-height: 420px;
+					padding: 20px;
 				}
 
 				.hero-content {
@@ -576,6 +774,58 @@ const normalizedPath = normalizePath(currentPath);
 				</nav>
 				<a class="header-cta" href="/contact">Let's Talk</a>
 			</header>
+			<header class="mobile-header">
+				<button
+					class="mobile-menu-toggle"
+					type="button"
+					aria-label="Toggle navigation menu"
+					aria-expanded="false"
+					aria-controls="mobile-menu"
+					data-mobile-menu-toggle
+				>
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+				<a class="mobile-brand" href="/" aria-label="Terry Built home">
+					<img src="/TerryBuiltWhite.png" alt="Terry Built" />
+				</a>
+				<a class="mobile-phone-icon" href={contactPhoneHref} aria-label={`Call ${contactPhoneText}`}>
+					<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+						<path
+							fill="currentColor"
+							d="M6.62 10.79a15.82 15.82 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 .98-.24c1.08.33 2.24.51 3.44.51a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.3 21 3 13.7 3 4.5a1 1 0 0 1 1-1H7.3a1 1 0 0 1 1 1c0 1.2.18 2.36.51 3.44a1 1 0 0 1-.24.98l-1.95 1.87Z"
+						></path>
+					</svg>
+				</a>
+			</header>
+			<div class="mobile-menu-backdrop" data-mobile-backdrop hidden></div>
+			<aside class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+				<div class="mobile-menu-head">
+					<button
+						class="mobile-menu-close"
+						type="button"
+						aria-label="Close navigation menu"
+						data-mobile-menu-close
+					>
+						X
+					</button>
+				</div>
+				<nav class="mobile-menu-nav" aria-label="Mobile navigation">
+					{nav.map((item) => (
+						<a
+							class={normalizedPath === normalizePath(item.href) ? "is-active" : ""}
+							href={item.href}
+						>
+							{item.label}
+						</a>
+					))}
+				</nav>
+				<a class="mobile-menu-cta" href={contactPhoneHref}>
+					<span>Call Us</span>
+					<strong>{contactPhoneText}</strong>
+				</a>
+			</aside>
 			<main id={`${title}-container`}>
 				<slot />
 			</main>
@@ -586,5 +836,51 @@ const normalizedPath = normalizePath(currentPath);
 				</span>
 			</footer>
 		</div>
+		<script is:inline>
+			const mobileMenuButton = document.querySelector("[data-mobile-menu-toggle]");
+			const mobileMenuCloseButton = document.querySelector("[data-mobile-menu-close]");
+			const mobileMenu = document.querySelector("[data-mobile-menu]");
+			const mobileBackdrop = document.querySelector("[data-mobile-backdrop]");
+
+			if (mobileMenuButton && mobileMenu && mobileBackdrop) {
+				const menuLinks = mobileMenu.querySelectorAll("a");
+
+				const setMenuOpen = (isOpen) => {
+					mobileMenuButton.classList.toggle("is-open", isOpen);
+					mobileMenu.classList.toggle("is-open", isOpen);
+					mobileBackdrop.hidden = !isOpen;
+					mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
+					mobileMenu.setAttribute("aria-hidden", String(!isOpen));
+					document.body.classList.toggle("mobile-menu-open", isOpen);
+				};
+
+				mobileMenuButton.addEventListener("click", () => {
+					const isOpen = mobileMenuButton.getAttribute("aria-expanded") === "true";
+					setMenuOpen(!isOpen);
+				});
+
+				if (mobileMenuCloseButton) {
+					mobileMenuCloseButton.addEventListener("click", () => setMenuOpen(false));
+				}
+
+				mobileBackdrop.addEventListener("click", () => setMenuOpen(false));
+
+				menuLinks.forEach((link) => {
+					link.addEventListener("click", () => setMenuOpen(false));
+				});
+
+				window.addEventListener("keydown", (event) => {
+					if (event.key === "Escape") {
+						setMenuOpen(false);
+					}
+				});
+
+				window.addEventListener("resize", () => {
+					if (window.innerWidth > 980) {
+						setMenuOpen(false);
+					}
+				});
+			}
+		</script>
 	</body>
 </html>

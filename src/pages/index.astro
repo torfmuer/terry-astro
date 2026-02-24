@@ -21,7 +21,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 		</div>
 	</section>
 
-	<section class="services-section">
+	<section class="services-section textured-panel">
 		<div class="section-title">
 			<span class="eyebrow">Services</span>
 			<h2>The upgrade your home deserves.</h2>
@@ -58,7 +58,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 		</div>
 	</section>
 
-	<section>
+	<section class="featured-section textured-panel">
 		<div class="section-title">
 			<span class="eyebrow">Featured Projects</span>
 			<h2>What we can do.</h2>
@@ -88,7 +88,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 		</div>
 	</section>
 
-	<section class="split">
+	<section class="split process-section textured-panel">
 		<div class="section-title">
 			<span class="eyebrow">Process</span>
 			<h2>Our workflow from start to finish</h2>
@@ -121,7 +121,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 		</div>
 	</section>
 
-	<section id="contact-us">
+	<section id="contact-us" class="contact-section textured-panel">
 		<div class="section-title">
 			<span class="eyebrow">Contact Us</span>
 			<h2>Start your project with a quick form.</h2>
@@ -161,26 +161,112 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 	</section>
 </SiteLayout>
 
-<style>
-	.hero-home {
-		background:
-			linear-gradient(105deg, rgba(22, 28, 34, 0.82) 10%, rgba(22, 28, 34, 0.5) 70%),
-			url("/hero-construction.jpg") center / cover no-repeat;
-	}
+	<style>
+		.hero-home {
+			background:
+				linear-gradient(105deg, rgba(22, 28, 34, 0.82) 10%, rgba(22, 28, 34, 0.5) 70%),
+				url("/hero-construction.jpg") center / cover no-repeat;
+		}
 
-	.services-photo {
-		background-image: url("/services-construction.jpg");
-	}
+		.textured-panel {
+			position: relative;
+			isolation: isolate;
+			overflow: hidden;
+			padding: clamp(20px, 3vw, 34px);
+			border: 1px solid var(--border);
+			border-radius: var(--radius-md);
+		}
 
-	.home-contact-photo {
-		background-image: url("https://elorastructural.com/wp-content/uploads/2023/04/home-remodeling-dallas.jpg");
-	}
+		.textured-panel > * {
+			position: relative;
+			z-index: 1;
+		}
 
-	.project-photo {
-		width: 100%;
-		height: 340px;
-		object-fit: cover;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-sm);
-	}
-</style>
+		.services-section {
+			background:
+				linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(243, 241, 236, 0.95)),
+				var(--paper);
+		}
+
+		.services-section::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background:
+				linear-gradient(90deg, rgba(30, 37, 44, 0.06) 1px, transparent 1px),
+				linear-gradient(180deg, rgba(30, 37, 44, 0.06) 1px, transparent 1px);
+			background-size: 26px 26px;
+			opacity: 0.55;
+			z-index: 0;
+		}
+
+		.featured-section {
+			background:
+				radial-gradient(circle at 86% 8%, rgba(224, 176, 93, 0.12), transparent 34%),
+				linear-gradient(180deg, #ffffff 0%, #f1eee7 100%);
+		}
+
+		.featured-section::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background:
+				repeating-linear-gradient(
+					-45deg,
+					rgba(33, 42, 49, 0.06),
+					rgba(33, 42, 49, 0.06) 1px,
+					transparent 1px,
+					transparent 16px
+				);
+			opacity: 0.65;
+			z-index: 0;
+		}
+
+		.process-section {
+			background:
+				linear-gradient(110deg, #f8f6f1 0%, #ece8df 100%);
+		}
+
+		.process-section::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background:
+				linear-gradient(90deg, rgba(200, 49, 49, 0.08) 1px, transparent 1px),
+				linear-gradient(180deg, rgba(33, 42, 49, 0.08) 1px, transparent 1px);
+			background-size: 32px 32px;
+			mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.35));
+			z-index: 0;
+		}
+
+		.contact-section::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background:
+				linear-gradient(90deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px),
+				linear-gradient(180deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px),
+				radial-gradient(circle at 20% 78%, rgba(30, 37, 44, 0.12), transparent 35%);
+			background-size:
+				20px 20px,
+				20px 20px,
+				auto;
+			z-index: 0;
+		}
+
+		.services-photo {
+			background-image: url("/services-construction.jpg");
+		}
+
+		.home-contact-photo {
+			background-image: url("https://elorastructural.com/wp-content/uploads/2023/04/home-remodeling-dallas.jpg");
+		}
+
+		.project-photo {
+			width: 100%;
+			height: 340px;
+			object-fit: cover;
+			border: 1px solid var(--border);
+			border-radius: var(--radius-sm);
+		}
+	</style>
