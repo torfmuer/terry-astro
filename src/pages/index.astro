@@ -1,11 +1,12 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import Image from "astro/components/Image.astro";
 import BackpatioUpgrade from "../images/BackpatioUpgrade.JPG";
 import CoolButton from "../components/coolButton.astro";
 import { Quote, ArrowRight, MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles, ChevronRight } from "@lucide/astro";
 import { allProjects } from "../data/projects";
 
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG}', { eager: true });
 const featured = allProjects.slice(0, 2);
 ---
 
@@ -75,8 +76,7 @@ const featured = allProjects.slice(0, 2);
 				</div>
 			</div>
 			<div class="column">
-				<img src="/src/images/BackpatioUpgrade.JPG" />
-					<!-- <Image src={BackpatioUpgrade} alt="An upgraded Backyard patio by Terry Built" height="340"></Image> -->
+				<Image src={BackpatioUpgrade} alt="An upgraded Backyard patio by Terry Built" />
 			</div>
 		</div>
 
@@ -91,11 +91,11 @@ const featured = allProjects.slice(0, 2);
 				<a href={`/projects/${project.slug}`} class="card project-card-link">
 					<div class="before-after-mini">
 						<div class="ba-mini">
-							<img class="project-photo" src={project.gallery[0]?.src.replace("w=1200", "w=800")} alt={`${project.title} before`} loading="lazy" />
+							<Image class="project-photo" src={images[project.gallery[0]?.src]?.default} alt={`${project.title} before`} loading="lazy" />
 							<span class="ba-tag ba-before-tag">Before</span>
 						</div>
 						<div class="ba-mini">
-							<img class="project-photo" src={project.gallery[1]?.src.replace("w=1200", "w=800")} alt={`${project.title} after`} loading="lazy" />
+							<Image class="project-photo" src={images[project.gallery[1]?.src]?.default} alt={`${project.title} after`} loading="lazy" />
 							<span class="ba-tag ba-after-tag">After</span>
 						</div>
 					</div>

@@ -1,15 +1,18 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CoolButton from "../components/coolButton.astro";
 import { Quote, ArrowRight } from "@lucide/astro";
 import { allProjects } from "../data/projects";
 
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG}', { eager: true });
+
 const projects = allProjects.map((p) => ({
 	slug: p.slug,
 	title: p.title,
 	tag: p.tag,
-	before: p.gallery[0]?.src.replace("w=1200", "w=800") ?? "",
-	after: p.gallery[1]?.src.replace("w=1200", "w=800") ?? "",
+	before: p.gallery[0]?.src ?? "",
+	after: p.gallery[1]?.src ?? "",
 	quote: p.quote,
 	client: p.client,
 }));
@@ -38,11 +41,11 @@ const projects = allProjects.map((p) => ({
 				<article class={`project-card textured-panel project-panel--${i % 2 === 0 ? 'a' : 'b'}`}>
 					<div class="before-after">
 						<div class="ba-image ba-before">
-							<img src={project.before} alt={`${project.title} before`} loading="lazy" />
+							<Image src={images[project.before]?.default} alt={`${project.title} before`} loading="lazy" />
 							<span class="ba-label">Before</span>
 						</div>
 						<div class="ba-image ba-after">
-							<img src={project.after} alt={`${project.title} after`} loading="lazy" />
+							<Image src={images[project.after]?.default} alt={`${project.title} after`} loading="lazy" />
 							<span class="ba-label">After</span>
 						</div>
 					</div>

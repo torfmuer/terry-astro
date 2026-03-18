@@ -1,6 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles } from "@lucide/astro";
+import InsideHomeRenovation from "../images/InsideHomeRenovation.JPG";
+import Overhang7 from "../images/Overhang7.JPG";
+import BackpatioUpgrade from "../images/BackpatioUpgrade.JPG";
 ---
 
 <SiteLayout title="Terry Construction — Our Process" description="From first conversation to final walkthrough — our six-step process ensures every build is planned, precise, and built to last.">
@@ -32,7 +36,7 @@ import { MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles } fro
 						</p>
 					</div>
 					<div class="step-image">
-						<img src="/InsideHomeRenovation.JPG" alt="Initial consultation and space documentation" loading="lazy" />
+						<Image src={InsideHomeRenovation} alt="Initial consultation and space documentation" loading="lazy" />
 					</div>
 				</div>
 			</div>
@@ -80,7 +84,7 @@ import { MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles } fro
 						</p>
 					</div>
 					<div class="step-image">
-						<img src="/src/images/Overhang7.JPG" alt="Active construction with strategic planning" loading="lazy" />
+						<Image src={Overhang7} alt="Active construction with strategic planning" loading="lazy" />
 					</div>
 				</div>
 			</div>
@@ -113,7 +117,7 @@ import { MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles } fro
 						</p>
 					</div>
 					<div class="step-image">
-						<img src="/src/images/BackpatioUpgrade.JPG" alt="Finished project with attention to detail" loading="lazy" />
+						<Image src={BackpatioUpgrade} alt="Finished project with attention to detail" loading="lazy" />
 					</div>
 				</div>
 			</div>

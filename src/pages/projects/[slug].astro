@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { Quote, ChevronLeft, ChevronRight, X, ArrowLeft, Expand } from "@lucide/astro";
 import CoolButton from "../../components/coolButton.astro";
@@ -7,6 +8,8 @@ import { allProjects } from "../../data/projects";
 export function getStaticPaths() {
 	return allProjects.map((p) => ({ params: { slug: p.slug } }));
 }
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG}', { eager: true });
 
 const { slug } = Astro.params;
 const project = allProjects.find((p) => p.slug === slug)!;
@@ -66,7 +69,7 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 				<div class="gallery-viewport" id="gallery-open-lightbox">
 					{project.gallery.map((img, i) => (
 						<div class={`gallery-slide ${i === 0 ? 'is-active' : ''}`} data-index={i}>
-							<img src={img.src} alt={img.alt} loading={i === 0 ? "eager" : "lazy"} />
+							<Image src={images[img.src]?.default} alt={img.alt} loading={i === 0 ? "eager" : "lazy"} />
 							<span class="gallery-label">{img.label}</span>
 						</div>
 					))}
@@ -81,7 +84,7 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 			<div class="gallery-thumbs">
 				{project.gallery.map((img, i) => (
 					<button class={`thumb ${i === 0 ? 'is-active' : ''}`} data-index={i} aria-label={`View ${img.label}`}>
-						<img src={img.src} alt={img.alt} loading="lazy" />
+						<Image src={images[img.src]?.default} alt={img.alt} loading="lazy" />
 					</button>
 				))}
 			</div>
@@ -100,7 +103,7 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 		<div class="lightbox-content">
 			{project.gallery.map((img, i) => (
 				<div class={`lightbox-slide ${i === 0 ? 'is-active' : ''}`} data-index={i}>
-					<img src={img.src} alt={img.alt} />
+					<Image src={images[img.src]?.default} alt={img.alt} />
 					<span class="lightbox-label">{img.label}</span>
 				</div>
 			))}

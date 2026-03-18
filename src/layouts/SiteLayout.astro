@@ -1,7 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import PopMenu from "../components/popMenu.astro";
 import { Phone } from "@lucide/astro";
 import CoolButton from "../components/coolButton.astro";
+import TerryBuiltLogo from "../images/TerryBuiltWhite.png";
 
 const {
 	title = "Terry Construction",
@@ -662,7 +664,7 @@ const contactPhoneHref = "tel:+15550102400";
 			<header class="mobile-header">
 				<div class="header-inner">
 					<a class="mobile-brand" href="/" aria-label="Terry Built home">
-						<img src="/TerryBuiltWhite.png" alt="Terry Built" />
+						<Image src={TerryBuiltLogo} alt="Terry Built" />
 					</a>
 					<div class="mobile-header-tools">
 						<PopMenu />

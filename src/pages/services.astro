@@ -1,6 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CoolButton from "../components/coolButton.astro";
+import InsideHomeRenovation from "../images/InsideHomeRenovation.JPG";
+import Overhang1 from "../images/Overhang1.JPG";
+import Classroom3 from "../images/Classroom3.JPG";
+import ChickenCoop14 from "../images/ChickenCoop14.JPG";
 ---
 
 <SiteLayout title="Terry Construction — Services" description="From foundations to finishing touches. Interior remodels, exterior enhancements, commercial build-outs, and custom additions.">
@@ -49,14 +54,14 @@ import CoolButton from "../components/coolButton.astro";
 			</div>
 		</div>
 		<div class="service-image">
-			<img src="/InsideHomeRenovation.JPG" alt="Interior remodel in progress" loading="lazy" />
+			<Image src={InsideHomeRenovation} alt="Interior remodel in progress" loading="lazy" />
 		</div>
 	</section>
 
 	<!-- Service 2: Exterior Enhancements -->
 	<section class="service-block textured-panel service-panel--diagonal">
 		<div class="service-image">
-			<img src="/src/images/Overhang1.JPG" alt="Custom covered patio overhang" loading="lazy" />
+			<Image src={Overhang1} alt="Custom covered patio overhang" loading="lazy" />
 		</div>
 		<div class="service-content">
 			<div class="section-title">
@@ -113,14 +118,14 @@ import CoolButton from "../components/coolButton.astro";
 			</div>
 		</div>
 		<div class="service-image">
-			<img src="/src/images/Classroom3.JPG" alt="Completed science lab build-out" loading="lazy" />
+			<Image src={Classroom3} alt="Completed science lab build-out" loading="lazy" />
 		</div>
 	</section>
 
 	<!-- Service 4: Additions & Structures -->
 	<section class="service-block textured-panel service-panel--diagonal">
 		<div class="service-image">
-			<img src="/src/images/ChickenCoop14.JPG" alt="Custom chicken coop structure" loading="lazy" />
+			<Image src={ChickenCoop14} alt="Custom chicken coop structure" loading="lazy" />
 		</div>
 		<div class="service-content">
 			<div class="section-title">
