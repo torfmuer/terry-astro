@@ -1,0 +1,757 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { Quote, ChevronLeft, ChevronRight, X, ArrowLeft, Expand } from "@lucide/astro";
+import CoolButton from "../../components/coolButton.astro";
+import { allProjects } from "../../data/projects";
+
+export function getStaticPaths() {
+	return allProjects.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const project = allProjects.find((p) => p.slug === slug)!;
+const currentIndex = allProjects.findIndex((p) => p.slug === slug);
+const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
+const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null;
+---
+
+<SiteLayout title={`Terry Construction — ${project.title}`} description={project.description}>
+
+	<!-- Breadcrumb -->
+	<nav class="breadcrumb" aria-label="Breadcrumb">
+		<a href="/">Home</a>
+		<ChevronRight size="14" class="breadcrumb-sep" />
+		<a href="/projects">Projects</a>
+		<ChevronRight size="14" class="breadcrumb-sep" />
+		<span class="breadcrumb-current">{project.title}</span>
+	</nav>
+
+	<!-- Two-column: Info + Gallery -->
+	<section class="project-top">
+		<div class="project-info">
+			<a href="/projects" class="back-link">
+				<ArrowLeft size="14" />
+				<span>All Projects</span>
+			</a>
+			<div class="section-title">
+				<span class="eyebrow">{project.tag}</span>
+				<h1>{project.title}</h1>
+				<p class="lead">{project.description}</p>
+			</div>
+			<div class="project-meta">
+				<div class="meta-item">
+					<span class="meta-label">Scope</span>
+					<p>{project.scope}</p>
+				</div>
+				<div class="meta-item">
+					<span class="meta-label">Timeline</span>
+					<p>{project.duration}</p>
+				</div>
+			</div>
+			<!-- Testimonial inline -->
+			<div class="testimonial-inline">
+				<Quote size="20" class="inline-quote-icon" />
+				<blockquote>
+					<p>"{project.quote}"</p>
+					<cite>— {project.client}</cite>
+				</blockquote>
+			</div>
+		</div>
+
+		<div class="gallery-col">
+			<div class="gallery-main">
+				<button class="gallery-nav gallery-prev" aria-label="Previous image">
+					<ChevronLeft size="20" />
+				</button>
+				<div class="gallery-viewport" id="gallery-open-lightbox">
+					{project.gallery.map((img, i) => (
+						<div class={`gallery-slide ${i === 0 ? 'is-active' : ''}`} data-index={i}>
+							<img src={img.src} alt={img.alt} loading={i === 0 ? "eager" : "lazy"} />
+							<span class="gallery-label">{img.label}</span>
+						</div>
+					))}
+					<span class="expand-hint" aria-hidden="true">
+						<Expand size="16" />
+					</span>
+				</div>
+				<button class="gallery-nav gallery-next" aria-label="Next image">
+					<ChevronRight size="20" />
+				</button>
+			</div>
+			<div class="gallery-thumbs">
+				{project.gallery.map((img, i) => (
+					<button class={`thumb ${i === 0 ? 'is-active' : ''}`} data-index={i} aria-label={`View ${img.label}`}>
+						<img src={img.src} alt={img.alt} loading="lazy" />
+					</button>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Lightbox -->
+	<div class="lightbox" id="lightbox" aria-hidden="true">
+		<div class="lightbox-backdrop"></div>
+		<button class="lightbox-close" aria-label="Close lightbox">
+			<X size="24" />
+		</button>
+		<button class="lightbox-nav lightbox-prev" aria-label="Previous image">
+			<ChevronLeft size="28" />
+		</button>
+		<div class="lightbox-content">
+			{project.gallery.map((img, i) => (
+				<div class={`lightbox-slide ${i === 0 ? 'is-active' : ''}`} data-index={i}>
+					<img src={img.src} alt={img.alt} />
+					<span class="lightbox-label">{img.label}</span>
+				</div>
+			))}
+		</div>
+		<button class="lightbox-nav lightbox-next" aria-label="Next image">
+			<ChevronRight size="28" />
+		</button>
+	</div>
+
+	<!-- Prev / Next navigation -->
+	<nav class="project-nav">
+		{prevProject ? (
+			<a href={`/projects/${prevProject.slug}`} class="project-nav-link nav-prev">
+				<ChevronLeft size="18" />
+				<div>
+					<span class="nav-label">Previous Project</span>
+					<span class="nav-title">{prevProject.title}</span>
+				</div>
+			</a>
+		) : <div />}
+		{nextProject ? (
+			<a href={`/projects/${nextProject.slug}`} class="project-nav-link nav-next">
+				<div>
+					<span class="nav-label">Next Project</span>
+					<span class="nav-title">{nextProject.title}</span>
+				</div>
+				<ChevronRight size="18" />
+			</a>
+		) : <div />}
+	</nav>
+
+	<!-- CTA -->
+	<section class="cta-banner textured-panel">
+		<div class="section-title cta-content">
+			<span class="eyebrow">Inspired?</span>
+			<h2>Let's build something like this for you.</h2>
+			<div class="button-row">
+				<a class="btn primary" href="/contact">Start a Project</a>
+				<a class="btn secondary" href="tel:+12082153259">Call 208-215-3259</a>
+			</div>
+		</div>
+	</section>
+
+</SiteLayout>
+
+<style>
+	/* Textured panels */
+	.textured-panel {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+	}
+
+	.textured-panel > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Breadcrumb */
+	.breadcrumb {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: -32px;
+		font-family: var(--heading-font);
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+	}
+
+	.breadcrumb a {
+		color: var(--muted);
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+
+	.breadcrumb a:hover {
+		color: var(--accent);
+	}
+
+	.breadcrumb-sep {
+		color: var(--border);
+		flex-shrink: 0;
+	}
+
+	.breadcrumb-current {
+		color: var(--ink);
+	}
+
+	/* Back link */
+	.back-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-family: var(--heading-font);
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--muted);
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+
+	.back-link:hover {
+		color: var(--accent);
+	}
+
+	/* Two-column top section */
+	.project-top {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 32px;
+		align-items: start;
+	}
+
+	.project-info {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.project-meta {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.meta-item {
+		padding: 14px 18px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--soft);
+	}
+
+	.meta-label {
+		font-family: var(--heading-font);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent);
+		display: block;
+		margin-bottom: 4px;
+	}
+
+	.meta-item p {
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--ink);
+	}
+
+	/* Inline testimonial */
+	.testimonial-inline {
+		padding: 20px;
+		background: var(--soft);
+		border-radius: var(--radius-sm);
+		border-left: 3px solid var(--accent);
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.inline-quote-icon {
+		color: var(--accent);
+		opacity: 0.3;
+	}
+
+	.testimonial-inline blockquote {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.testimonial-inline blockquote p {
+		font-size: 0.95rem;
+		line-height: 1.6;
+		font-style: italic;
+		color: var(--ink);
+	}
+
+	.testimonial-inline blockquote cite {
+		font-family: var(--heading-font);
+		font-size: 0.85rem;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		color: var(--muted);
+		font-style: normal;
+	}
+
+	/* Gallery column — top-aligned with h1 */
+	.gallery-col {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		overflow: hidden;
+		background: var(--soft);
+		margin-top: 86px;
+	}
+
+	.gallery-main {
+		position: relative;
+	}
+
+	.gallery-viewport {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		cursor: pointer;
+		position: relative;
+	}
+
+	.expand-hint {
+		position: absolute;
+		bottom: 10px;
+		right: 10px;
+		width: 32px;
+		height: 32px;
+		border-radius: 6px;
+		background: rgba(0, 0, 0, 0.5);
+		color: #ffffff;
+		display: grid;
+		place-items: center;
+		z-index: 4;
+		pointer-events: none;
+		opacity: 0.7;
+		transition: opacity 0.2s ease;
+	}
+
+	.gallery-viewport:hover .expand-hint {
+		opacity: 1;
+	}
+
+	.gallery-slide {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity 0.35s ease;
+		pointer-events: none;
+	}
+
+	.gallery-slide.is-active {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.gallery-slide img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.gallery-label {
+		position: absolute;
+		top: 10px;
+		left: 10px;
+		font-family: var(--heading-font);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		padding: 4px 10px;
+		border-radius: 4px;
+		background: rgba(0, 0, 0, 0.6);
+		color: #ffffff;
+		z-index: 3;
+	}
+
+	/* Gallery nav arrows */
+	.gallery-nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 5;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		background: rgba(0, 0, 0, 0.4);
+		color: #ffffff;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		transition: background 0.2s ease, border-color 0.2s ease;
+	}
+
+	.gallery-nav:hover {
+		background: var(--accent);
+		border-color: var(--accent);
+	}
+
+	.gallery-prev {
+		left: 10px;
+	}
+
+	.gallery-next {
+		right: 10px;
+	}
+
+	/* Thumbnails */
+	.gallery-thumbs {
+		display: flex;
+		justify-content: center;
+		gap: 4px;
+		padding: 10px;
+	}
+
+	.thumb {
+		flex: 1 1 0;
+		max-width: 80px;
+		border: 2px solid transparent;
+		border-radius: var(--radius-sm);
+		overflow: hidden;
+		cursor: pointer;
+		padding: 0;
+		background: none;
+		transition: border-color 0.2s ease, opacity 0.2s ease;
+		opacity: 0.5;
+	}
+
+	.thumb:hover {
+		opacity: 0.85;
+	}
+
+	.thumb.is-active {
+		border-color: var(--accent);
+		opacity: 1;
+	}
+
+	.thumb img {
+		width: 100%;
+		height: 48px;
+		object-fit: cover;
+		display: block;
+	}
+
+	/* Lightbox */
+	.lightbox {
+		display: none;
+		position: fixed;
+		inset: 0;
+		z-index: 9999;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.lightbox.is-open {
+		display: flex;
+	}
+
+	.lightbox-backdrop {
+		position: absolute;
+		inset: 0;
+		background: rgba(0, 0, 0, 0.92);
+	}
+
+	.lightbox-close {
+		position: absolute;
+		top: 16px;
+		right: 16px;
+		z-index: 10;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		background: rgba(255, 255, 255, 0.1);
+		color: #ffffff;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		transition: background 0.2s ease;
+	}
+
+	.lightbox-close:hover {
+		background: rgba(255, 255, 255, 0.25);
+	}
+
+	.lightbox-content {
+		position: relative;
+		max-width: 90vw;
+		max-height: 85vh;
+		z-index: 5;
+	}
+
+	.lightbox-slide {
+		display: none;
+	}
+
+	.lightbox-slide.is-active {
+		display: block;
+	}
+
+	.lightbox-slide img {
+		max-width: 90vw;
+		max-height: 85vh;
+		object-fit: contain;
+		display: block;
+		border-radius: var(--radius-sm);
+	}
+
+	.lightbox-label {
+		position: absolute;
+		bottom: 16px;
+		left: 50%;
+		transform: translateX(-50%);
+		font-family: var(--heading-font);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		padding: 5px 14px;
+		border-radius: 4px;
+		background: rgba(0, 0, 0, 0.7);
+		color: #ffffff;
+	}
+
+	.lightbox-nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 10;
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		background: rgba(255, 255, 255, 0.1);
+		color: #ffffff;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		transition: background 0.2s ease;
+	}
+
+	.lightbox-nav:hover {
+		background: rgba(255, 255, 255, 0.25);
+	}
+
+	.lightbox-prev {
+		left: 16px;
+	}
+
+	.lightbox-next {
+		right: 16px;
+	}
+
+	/* Project navigation */
+	.project-nav {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+	}
+
+	.project-nav-link {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 18px 20px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.project-nav-link:hover {
+		border-color: var(--accent);
+		box-shadow: 0 4px 16px rgba(215, 38, 56, 0.08);
+	}
+
+	.nav-next {
+		justify-content: flex-end;
+		text-align: right;
+	}
+
+	.nav-label {
+		display: block;
+		font-family: var(--heading-font);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.nav-title {
+		display: block;
+		font-family: var(--heading-font);
+		font-size: 1.05rem;
+		font-weight: 600;
+		color: var(--ink);
+	}
+
+	/* CTA Banner */
+	.cta-banner {
+		padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 48px);
+		background:
+			radial-gradient(circle at 20% 80%, rgba(215, 38, 56, 0.1), transparent 40%),
+			radial-gradient(circle at 80% 20%, rgba(215, 38, 56, 0.06), transparent 40%),
+			linear-gradient(135deg, var(--header) 0%, #1a1f27 100%);
+		text-align: center;
+	}
+
+	.cta-banner::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+			linear-gradient(180deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+		background-size: 24px 24px;
+		z-index: 0;
+	}
+
+	.cta-content {
+		align-items: center;
+	}
+
+	.cta-banner h2 {
+		color: #ffffff;
+	}
+
+	.cta-banner .eyebrow {
+		color: #ff7884;
+	}
+
+	.cta-banner .btn.secondary {
+		background: rgba(255, 255, 255, 0.08);
+		border-color: rgba(255, 255, 255, 0.3);
+		color: #ffffff;
+	}
+
+	.cta-banner .btn.secondary:hover {
+		background: rgba(255, 255, 255, 0.16);
+		border-color: rgba(255, 255, 255, 0.5);
+	}
+
+	/* Responsive */
+	@media (max-width: 800px) {
+		.project-top {
+			grid-template-columns: 1fr;
+		}
+
+		.gallery-col {
+			order: -1;
+			margin-top: 0;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.project-nav {
+			grid-template-columns: 1fr;
+		}
+
+		.lightbox-nav {
+			width: 40px;
+			height: 40px;
+		}
+
+		.lightbox-prev { left: 8px; }
+		.lightbox-next { right: 8px; }
+	}
+</style>
+
+<script>
+	// --- Inline gallery ---
+	const slides = document.querySelectorAll<HTMLElement>(".gallery-slide");
+	const thumbs = document.querySelectorAll<HTMLButtonElement>(".thumb");
+	const prevBtn = document.querySelector(".gallery-prev") as HTMLButtonElement;
+	const nextBtn = document.querySelector(".gallery-next") as HTMLButtonElement;
+	let current = 0;
+
+	function goTo(index: number) {
+		if (index < 0) index = slides.length - 1;
+		if (index >= slides.length) index = 0;
+		slides.forEach((s) => s.classList.remove("is-active"));
+		thumbs.forEach((t) => t.classList.remove("is-active"));
+		slides[index]?.classList.add("is-active");
+		thumbs[index]?.classList.add("is-active");
+		current = index;
+		// Sync lightbox
+		lbSlides.forEach((s) => s.classList.remove("is-active"));
+		lbSlides[index]?.classList.add("is-active");
+	}
+
+	prevBtn?.addEventListener("click", () => goTo(current - 1));
+	nextBtn?.addEventListener("click", () => goTo(current + 1));
+
+	thumbs.forEach((thumb) => {
+		thumb.addEventListener("click", () => {
+			const idx = parseInt(thumb.dataset.index || "0", 10);
+			goTo(idx);
+		});
+	});
+
+	// --- Lightbox ---
+	const lightbox = document.getElementById("lightbox")!;
+	const lbSlides = document.querySelectorAll<HTMLElement>(".lightbox-slide");
+	const lbPrev = document.querySelector(".lightbox-prev") as HTMLButtonElement;
+	const lbNext = document.querySelector(".lightbox-next") as HTMLButtonElement;
+	const lbClose = document.querySelector(".lightbox-close") as HTMLButtonElement;
+	const lbBackdrop = document.querySelector(".lightbox-backdrop") as HTMLElement;
+	const viewport = document.getElementById("gallery-open-lightbox")!;
+
+	function openLightbox() {
+		lightbox.classList.add("is-open");
+		lightbox.setAttribute("aria-hidden", "false");
+		document.body.style.overflow = "hidden";
+		// Sync to current slide
+		lbSlides.forEach((s) => s.classList.remove("is-active"));
+		lbSlides[current]?.classList.add("is-active");
+	}
+
+	function closeLightbox() {
+		lightbox.classList.remove("is-open");
+		lightbox.setAttribute("aria-hidden", "true");
+		document.body.style.overflow = "";
+	}
+
+	function lbGoTo(index: number) {
+		if (index < 0) index = lbSlides.length - 1;
+		if (index >= lbSlides.length) index = 0;
+		lbSlides.forEach((s) => s.classList.remove("is-active"));
+		lbSlides[index]?.classList.add("is-active");
+		current = index;
+		// Sync inline gallery
+		slides.forEach((s) => s.classList.remove("is-active"));
+		thumbs.forEach((t) => t.classList.remove("is-active"));
+		slides[index]?.classList.add("is-active");
+		thumbs[index]?.classList.add("is-active");
+	}
+
+	viewport?.addEventListener("click", openLightbox);
+	lbClose?.addEventListener("click", closeLightbox);
+	lbBackdrop?.addEventListener("click", closeLightbox);
+	lbPrev?.addEventListener("click", () => lbGoTo(current - 1));
+	lbNext?.addEventListener("click", () => lbGoTo(current + 1));
+
+	// Keyboard
+	document.addEventListener("keydown", (e) => {
+		if (lightbox.classList.contains("is-open")) {
+			if (e.key === "Escape") closeLightbox();
+			if (e.key === "ArrowLeft") lbGoTo(current - 1);
+			if (e.key === "ArrowRight") lbGoTo(current + 1);
+		} else {
+			if (e.key === "ArrowLeft") goTo(current - 1);
+			if (e.key === "ArrowRight") goTo(current + 1);
+		}
+	});
+</script>

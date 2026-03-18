@@ -1,0 +1,266 @@
+---
+import { Menu, X, Phone } from '@lucide/astro';
+---
+
+<style>
+    /* Hamburger button */
+    #popBurger {
+        background: #1f2227;
+        color: #ffffff;
+        border: 1px solid #3f4247;
+        display: grid;
+        place-items: center;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm, 6px);
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    #popBurger:hover {
+        background: #2a1519;
+        border-color: #8b2a35;
+        color: #ffffff;
+    }
+
+    /* Backdrop */
+    #popBlur {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: #00000080;
+        backdrop-filter: blur(2px);
+    }
+
+    /* Slide-out panel */
+    #popWrapper {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(88vw, 400px);
+        height: 100dvh;
+        background: #0f1115;
+        color: #ffffff;
+        padding: 20px 24px 28px;
+        gap: 16px;
+        z-index: 45;
+        border-left: 1px solid #1e2028;
+        overflow-y: auto;
+        isolation: isolate;
+    }
+
+    /* Grid texture overlay — sits behind all content */
+    #popWrapper::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(90deg, #171a1f 1px, transparent 1px),
+            linear-gradient(180deg, #171a1f 1px, transparent 1px);
+        background-size: 28px 28px;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* All direct children sit above the grid */
+    #popWrapper > * {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Close button */
+    .closeWrapper {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    #closeBurger {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-sm, 6px);
+        border: 1px solid #272a31;
+        background: #1a1d23;
+        color: #cccccc;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    #closeBurger:hover {
+        background: #271319;
+        border-color: #9e2f3b;
+        color: #ffffff;
+    }
+
+    /* Nav links */
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 0;
+    }
+
+    .menu a {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        padding: 14px 8px;
+        border-bottom: 1px solid #1e2028;
+        transition: border-color 0.2s ease;
+    }
+
+    .menu a:first-child {
+        border-top: 1px solid #1e2028;
+    }
+
+    .menu a h2 {
+        font-family: var(--heading-font, "Barlow Condensed", sans-serif);
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #bfc0c2;
+        margin: 0;
+        transition: color 0.2s ease;
+    }
+
+    .menu a:hover {
+        border-bottom-color: #9e2f3b;
+    }
+
+    .menu a:hover h2 {
+        color: #ffffff;
+    }
+
+    /* Call Us card */
+    .callUs {
+        border: 1px solid #6b1e27;
+        border-radius: var(--radius-sm, 6px);
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: auto;
+        background: #1a1117;
+        text-decoration: none;
+        transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .callUs:hover {
+        background: #261019;
+        border-color: #a3283a;
+    }
+
+    .callUs .cta-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #d72638;
+        display: grid;
+        place-items: center;
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+
+    .callUs .cta-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .callUs .cta-text span {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #999999;
+        font-weight: 700;
+    }
+
+    .callUs .cta-text strong {
+        font-family: var(--heading-font, "Barlow Condensed", sans-serif);
+        font-size: 1.25rem;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+        line-height: 1.1;
+    }
+</style>
+
+<div id="popBlur" data-state="closed"></div>
+
+<button id="popBurger" onclick="burgerTime(true)" aria-label="Open menu">
+    <Menu size="18" stroke-width="2.5"/>
+</button>
+
+<div id="popWrapper" data-state="closed">
+    <div class="closeWrapper">
+        <button id="closeBurger" onclick="burgerTime(false)" aria-label="Close menu">
+            <X size="20" />
+        </button>
+    </div>
+
+    <nav class="menu">
+        <a href="/">
+            <h2>Home</h2>
+        </a>
+        <a href="/services">
+            <h2>Services</h2>
+        </a>
+        <a href="/process">
+            <h2>Process</h2>
+        </a>
+        <a href="/projects">
+            <h2>Projects</h2>
+        </a>
+        <a href="/about">
+            <h2>About</h2>
+        </a>
+        <a href="/contact">
+            <h2>Contact</h2>
+        </a>
+    </nav>
+
+    <a class="callUs" href="tel:+12082153259">
+        <div class="cta-icon">
+            <Phone size="18" />
+        </div>
+        <div class="cta-text">
+            <span>Give Us a Call</span>
+            <strong>208-215-3259</strong>
+        </div>
+    </a>
+</div>
+
+<script>
+    import { gsap } from 'gsap';
+
+    const popBlur = document.getElementById("popBlur");
+    const popWrapper = document.getElementById("popWrapper");
+
+    function burgerTime(isOpening: boolean) {
+        if (isOpening) {
+            popBlur!.style.display = 'block';
+            popWrapper!.style.display = 'flex';
+
+            gsap.fromTo(popBlur!, { opacity: 0 }, { opacity: 1, duration: 0.25 });
+            gsap.fromTo(popWrapper!, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" });
+        } else {
+            gsap.to(popBlur!, { opacity: 0, duration: 0.2, onComplete: () => { popBlur!.style.display = 'none'; } });
+            gsap.to(popWrapper!, { opacity: 0, x: 80, duration: 0.2, ease: "power2.in", onComplete: () => { popWrapper!.style.display = 'none'; } });
+        }
+    }
+
+    popBlur!.addEventListener('click', () => burgerTime(false));
+
+    window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            burgerTime(false);
+        }
+    });
+
+    document.querySelectorAll("#popWrapper a").forEach((link) => {
+        link.addEventListener("click", () => { burgerTime(false) });
+    });
+
+    (window as any).burgerTime = burgerTime;
+</script>

@@ -1,16 +1,12 @@
 ---
+import PopMenu from "../components/popMenu.astro";
+import { Phone } from "@lucide/astro";
+import CoolButton from "../components/coolButton.astro";
+
 const {
 	title = "Terry Construction",
 	description = "Simple, elegant construction services for residential and light commercial projects.",
 } = Astro.props;
-
-const nav = [
-	{ href: "/", label: "Home" },
-	{ href: "/about", label: "About" },
-	{ href: "/services", label: "Services" },
-	{ href: "/projects", label: "Projects" },
-	{ href: "/contact", label: "Contact" },
-];
 
 const normalizePath = (path) =>
 	path.endsWith("/") && path.length > 1 ? path.slice(0, -1) : path;
@@ -34,19 +30,18 @@ const contactPhoneHref = "tel:+15550102400";
 			@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap");
 
 			:root {
-				--ink: #1e252c;
-				--paper: #f3f1ec;
+				--ink: #111318;
+				--paper: #ffffff;
 				--surface: #ffffff;
-				--accent: #c83131;
-				--accent-dark: #9f2424;
-				--header: #212a31;
-				--muted: #5d6771;
-				--border: #ccd2d7;
-				--soft: #ece9e2;
-				--radius-sm: 4px;
-				--radius-md: 6px;
-				--heading-font: "Barlow Condensed", "Arial Narrow", "Franklin Gothic Medium",
-					sans-serif;
+				--soft: #f6f7f9;
+				--accent: #d72638;
+				--accent-dark: #ad1a29;
+				--header: #0f1115;
+				--muted: #5b626d;
+				--border: #d8dde3;
+				--radius-sm: 6px;
+				--radius-md: 10px;
+				--heading-font: "Barlow Condensed", "Arial Narrow", "Franklin Gothic Medium", sans-serif;
 			}
 
 			* {
@@ -77,82 +72,39 @@ const contactPhoneHref = "tel:+15550102400";
 				flex-direction: column;
 			}
 
-			.site-header {
-				background: var(--header);
-				color: var(--surface);
-				padding: 18px clamp(20px, 6vw, 92px);
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				gap: 22px;
+			.mobile-header {
 				position: sticky;
 				top: 0;
-				z-index: 20;
-				border-bottom: 4px solid var(--accent);
+				z-index: 35;
+				background: var(--header);
+				border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 			}
 
-			.brand {
+			.header-inner {
+				height: 80px;
+				width: min(1160px, calc(100% - 40px));
+				margin: 0 auto;
 				display: flex;
 				align-items: center;
-				flex-shrink: 0;
+				gap: 16px;
 			}
 
-			.brand img {
+			.mobile-brand {
+				display: flex;
+				align-items: center;
+				margin-right: auto;
+			}
+
+			.mobile-brand img {
 				height: 56px;
 				width: auto;
 			}
 
-			.nav {
+			.mobile-header-tools {
 				display: flex;
-				gap: 20px;
-				flex-wrap: wrap;
 				align-items: center;
-			}
-
-			.nav a {
-				font-family: var(--heading-font);
-				font-size: 0.95rem;
-				color: rgba(255, 255, 255, 0.78);
-				padding: 8px 0;
-				border-bottom: 2px solid transparent;
-				text-transform: uppercase;
-				letter-spacing: 0.08em;
-				transition: color 0.15s ease, border-color 0.15s ease;
-			}
-
-			.nav a:hover {
-				color: var(--surface);
-				border-color: rgba(255, 255, 255, 0.45);
-			}
-
-			.nav a.is-active {
-				color: var(--surface);
-				border-color: var(--accent);
-			}
-
-			.header-cta {
-				background: var(--accent);
-				color: var(--surface);
-				padding: 10px 16px;
-				border: 1px solid var(--accent);
-				border-radius: var(--radius-sm);
-				font-family: var(--heading-font);
-				font-weight: 600;
-				font-size: 0.95rem;
-				letter-spacing: 0.08em;
-				text-transform: uppercase;
-				transition: background 0.15s ease, border-color 0.15s ease;
-			}
-
-			.header-cta:hover {
-				background: var(--accent-dark);
-				border-color: var(--accent-dark);
-			}
-
-			.mobile-header,
-			.mobile-menu,
-			.mobile-menu-backdrop {
-				display: none;
+				gap: 12px;
+				margin-left: auto;
 			}
 
 			body.mobile-menu-open {
@@ -193,42 +145,51 @@ const contactPhoneHref = "tel:+15550102400";
 			}
 
 			.mobile-phone-icon {
-				display: grid;
+				display: flex;
+				flex-direction: row;
 				place-items: center;
-				width: 42px;
-				height: 42px;
+				padding: 8px 12px;
 				border-radius: var(--radius-sm);
 				border: 1px solid rgba(255, 255, 255, 0.32);
 				background: rgba(255, 255, 255, 0.08);
 				color: var(--surface);
 			}
 
+			.mobile-menu-backdrop[hidden] {
+				display: none;
+			}
+
 			.mobile-menu-backdrop {
 				position: fixed;
 				inset: 0;
-				background: rgba(20, 25, 30, 0.55);
+				background: rgba(0, 0, 0, 0.48);
 				z-index: 40;
 			}
 
 			.mobile-menu {
+				display: flex;
 				position: fixed;
-				inset: 0 auto 0 0;
-				width: min(82vw, 320px);
+				inset: 0 0 0 auto;
+				width: min(84vw, 340px);
 				height: 100dvh;
-				background: #1b232a;
+				background: #11141a;
 				color: var(--surface);
 				padding: 14px 18px 20px;
 				flex-direction: column;
 				gap: 12px;
-				transform: translateX(-100%);
+				transform: translateX(100%);
 				transition: transform 0.2s ease;
 				z-index: 45;
-				border-right: 1px solid rgba(255, 255, 255, 0.16);
+				border-left: 1px solid rgba(255, 255, 255, 0.16);
+			}
+
+			.mobile-menu.is-open {
+				transform: translateX(0);
 			}
 
 			.mobile-menu-head {
 				display: flex;
-				justify-content: flex-end;
+				justify-content: flex-start;
 				align-items: center;
 				padding-bottom: 8px;
 				border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -253,12 +214,8 @@ const contactPhoneHref = "tel:+15550102400";
 			}
 
 			.mobile-menu-close:hover {
-				background: rgba(200, 49, 49, 0.2);
-				border-color: rgba(200, 49, 49, 0.9);
-			}
-
-			.mobile-menu.is-open {
-				transform: translateX(0);
+				background: rgba(215, 38, 56, 0.22);
+				border-color: rgba(215, 38, 56, 0.92);
 			}
 
 			.mobile-menu-nav {
@@ -268,10 +225,10 @@ const contactPhoneHref = "tel:+15550102400";
 
 			.mobile-menu-nav a {
 				font-family: var(--heading-font);
-				font-size: 1rem;
+				font-size: 1.02rem;
 				letter-spacing: 0.07em;
 				text-transform: uppercase;
-				color: rgba(255, 255, 255, 0.82);
+				color: rgba(255, 255, 255, 0.84);
 				padding: 10px 4px;
 				border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 			}
@@ -279,18 +236,18 @@ const contactPhoneHref = "tel:+15550102400";
 			.mobile-menu-nav a.is-active,
 			.mobile-menu-nav a:hover {
 				color: #ffffff;
-				border-bottom-color: rgba(200, 49, 49, 0.85);
+				border-bottom-color: rgba(215, 38, 56, 0.9);
 			}
 
 			.mobile-menu-cta {
-				border: 1px solid #b42a2a;
+				border: 1px solid #bb1f30;
 				border-radius: var(--radius-sm);
 				padding: 14px;
 				display: grid;
 				gap: 2px;
 				margin-top: auto;
-				background: linear-gradient(135deg, #cf3737 0%, #9d2525 100%);
-				box-shadow: 0 12px 22px rgba(10, 12, 14, 0.24);
+				background: linear-gradient(135deg, #d72638 0%, #a81626 100%);
+				box-shadow: 0 12px 22px rgba(0, 0, 0, 0.34);
 			}
 
 			.mobile-menu-cta span {
@@ -310,7 +267,7 @@ const contactPhoneHref = "tel:+15550102400";
 			}
 
 			.mobile-menu-cta:hover {
-				background: linear-gradient(135deg, #ba2f2f 0%, #8d1f1f 100%);
+				background: linear-gradient(135deg, #be1f30 0%, #8f121f 100%);
 			}
 
 			main {
@@ -330,7 +287,7 @@ const contactPhoneHref = "tel:+15550102400";
 
 			.hero-banner {
 				align-items: end;
-				min-height: clamp(360px, 48vw, 620px);
+				min-height: 70dvh;
 				padding: clamp(28px, 5vw, 58px) 0;
 				width: 100vw;
 				margin-left: calc(50% - 50vw);
@@ -338,6 +295,30 @@ const contactPhoneHref = "tel:+15550102400";
 				background-size: cover;
 				background-position: center;
 				background-repeat: no-repeat;
+			}
+
+			.hero-slab {
+				position: relative;
+				overflow: hidden;
+				align-items: end;
+				min-height: clamp(280px, 36vw, 440px);
+				padding: clamp(24px, 4vw, 42px);
+				background-size: cover;
+				background-position: center;
+				border-radius: var(--radius-md);
+				border: 1px solid var(--border);
+			}
+
+			.hero-slab::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(108deg, rgba(15, 17, 21, 0.82) 12%, rgba(15, 17, 21, 0.44) 72%);
+			}
+
+			.hero-slab > * {
+				position: relative;
+				z-index: 1;
 			}
 
 			.hero-content {
@@ -348,7 +329,7 @@ const contactPhoneHref = "tel:+15550102400";
 			}
 
 			.hero-banner .eyebrow {
-				color: #f2c28d;
+				color: #ff7884;
 			}
 
 			.hero-banner h1,
@@ -376,7 +357,36 @@ const contactPhoneHref = "tel:+15550102400";
 				border-color: rgba(255, 255, 255, 0.48);
 			}
 
+			.hero-slab h1,
+			.hero-slab h2,
+			.hero-slab p,
+			.hero-slab .kicker {
+				color: #ffffff;
+			}
+
+			.hero-slab .btn.secondary,
+			.hero-slab .btn.alt {
+				background: rgba(255, 255, 255, 0.08);
+				border-color: rgba(255, 255, 255, 0.34);
+				color: #ffffff;
+			}
+
+			.hero-slab .btn.secondary:hover,
+			.hero-slab .btn.alt:hover {
+				background: rgba(255, 255, 255, 0.16);
+				border-color: rgba(255, 255, 255, 0.48);
+				color: #ffffff;
+			}
+
 			.eyebrow {
+				text-transform: uppercase;
+				letter-spacing: 0.16em;
+				font-size: 0.75rem;
+				color: var(--accent);
+				font-weight: 700;
+			}
+
+			.kicker {
 				text-transform: uppercase;
 				letter-spacing: 0.16em;
 				font-size: 0.75rem;
@@ -413,10 +423,11 @@ const contactPhoneHref = "tel:+15550102400";
 
 			.lead {
 				font-size: 1.08rem;
-				color: #2f3740;
+				color: #2d3540;
 			}
 
-			.button-row {
+			.button-row,
+			.btn-row {
 				display: flex;
 				flex-wrap: wrap;
 				gap: 12px;
@@ -447,15 +458,17 @@ const contactPhoneHref = "tel:+15550102400";
 				border-color: var(--accent-dark);
 			}
 
-			.btn.secondary {
+			.btn.secondary,
+			.btn.alt {
 				background: var(--surface);
 				color: var(--ink);
 				border-color: var(--border);
 			}
 
-			.btn.secondary:hover {
+			.btn.secondary:hover,
+			.btn.alt:hover {
 				border-color: var(--accent);
-				/* color: var(--accent); */
+				color: var(--accent);
 			}
 
 			.grid {
@@ -467,89 +480,20 @@ const contactPhoneHref = "tel:+15550102400";
 				grid-template-columns: repeat(2, minmax(0, 1fr));
 			}
 
-			.grid.three {
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-			}
-
 			.card {
 				background: var(--surface);
 				padding: 22px;
 				border-radius: var(--radius-sm);
 				border: 1px solid var(--border);
-				border-left: 1px solid var(--border);
 				display: grid;
 				gap: 14px;
 			}
 
-			.card .pill {
-				display: inline-flex;
-				align-items: center;
-				padding: 4px 10px;
-				border-radius: var(--radius-sm);
-				border: 1px solid var(--accent);
-				background: transparent;
-				color: var(--accent);
-				font-size: 0.75rem;
-				font-weight: 700;
-				font-family: var(--heading-font);
-				letter-spacing: 0.08em;
-				text-transform: uppercase;
-			}
-
-			.mockup {
-				position: relative;
-				background:
-					linear-gradient(90deg, rgba(30, 37, 44, 0.06) 1px, transparent 1px),
-					linear-gradient(180deg, rgba(30, 37, 44, 0.06) 1px, transparent 1px),
-					#f7f5f1;
-				background-size: 24px 24px;
-				border-radius: var(--radius-sm);
-				border: 1px solid var(--border);
-				border-left: 1px solid var(--border);
-				min-height: 200px;
-				display: grid;
-				place-items: center;
-				text-align: center;
-				color: #68727c;
-				font-weight: 600;
-				padding: 18px;
-			}
-
-			.mockup::after {
-				content: attr(data-label);
-				font-size: 0.8rem;
-				letter-spacing: 0.1em;
-				text-transform: uppercase;
-				font-family: var(--heading-font);
-			}
-
-			.section-title {
+			.section-title,
+			.section-head {
 				display: flex;
 				flex-direction: column;
 				gap: 10px;
-			}
-
-			.stats {
-				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: 12px;
-			}
-
-			.stat {
-				padding: 16px;
-				background: var(--surface);
-				border-radius: var(--radius-sm);
-				border: 1px solid var(--border);
-				border-top: 3px solid var(--accent);
-			}
-
-			.stat strong {
-				font-family: var(--heading-font);
-				font-size: 1.5rem;
-				line-height: 1;
-				color: var(--ink);
-				display: block;
-				letter-spacing: 0.03em;
 			}
 
 			.split {
@@ -586,13 +530,21 @@ const contactPhoneHref = "tel:+15550102400";
 				border-bottom: 0;
 			}
 
-			.section-photo {
+			.section-photo,
+			.photo-frame {
 				min-height: 320px;
 				border: 1px solid var(--border);
 				border-radius: var(--radius-sm);
+				overflow: hidden;
 				background-size: cover;
 				background-position: center;
 				background-repeat: no-repeat;
+			}
+
+			.photo-frame img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
 			}
 
 			.list {
@@ -616,7 +568,7 @@ const contactPhoneHref = "tel:+15550102400";
 
 			.site-footer {
 				padding: 24px clamp(20px, 6vw, 92px) 34px;
-				border-top: 2px solid var(--border);
+				border-top: 1px solid var(--border);
 				background: var(--surface);
 				display: flex;
 				flex-wrap: wrap;
@@ -662,8 +614,6 @@ const contactPhoneHref = "tel:+15550102400";
 			.input textarea:focus-visible,
 			.input select:focus-visible,
 			.btn:focus-visible,
-			.header-cta:focus-visible,
-			.nav a:focus-visible,
 			.mobile-menu-toggle:focus-visible,
 			.mobile-menu-close:focus-visible,
 			.mobile-phone-icon:focus-visible,
@@ -671,7 +621,7 @@ const contactPhoneHref = "tel:+15550102400";
 			.mobile-menu-cta:focus-visible {
 				outline: none;
 				border-color: var(--accent);
-				box-shadow: 0 0 0 2px rgba(200, 121, 49, 0.25);
+				box-shadow: 0 0 0 2px rgba(215, 38, 56, 0.22);
 			}
 
 			.input textarea {
@@ -679,56 +629,10 @@ const contactPhoneHref = "tel:+15550102400";
 				resize: vertical;
 			}
 
-			.tag {
-				font-size: 0.75rem;
-				letter-spacing: 0.12em;
-				text-transform: uppercase;
-				color: var(--accent);
-				font-weight: 700;
-			}
-
 			@media (max-width: 980px) {
-				.grid.three,
 				.grid.two,
-				.split,
-				.stats {
+				.split {
 					grid-template-columns: 1fr;
-				}
-
-				.site-header {
-					display: none;
-				}
-
-				.mobile-header {
-					position: sticky;
-					top: 0;
-					z-index: 35;
-					background: var(--header);
-					color: var(--surface);
-					padding: 10px 14px;
-					display: grid;
-					grid-template-columns: auto 1fr auto;
-					align-items: center;
-					gap: 12px;
-					border-bottom: 4px solid var(--accent);
-				}
-
-				.mobile-brand {
-					display: flex;
-					justify-content: center;
-				}
-
-				.mobile-brand img {
-					height: 44px;
-					width: auto;
-				}
-
-				.mobile-menu {
-					display: flex;
-				}
-
-				body.mobile-menu-open .mobile-menu-backdrop {
-					display: block;
 				}
 
 				main {
@@ -738,7 +642,7 @@ const contactPhoneHref = "tel:+15550102400";
 				}
 
 				.hero-banner {
-					min-height: 420px;
+					
 					padding: 20px;
 				}
 
@@ -746,141 +650,36 @@ const contactPhoneHref = "tel:+15550102400";
 					width: min(1160px, calc(100% - 30px));
 				}
 
-				.section-photo {
+				.section-photo,
+				.photo-frame {
 					min-height: 260px;
 				}
-			}
-
-			#Terry\ Construction\ —\ Home-container {
-				padding-top: 0px;
 			}
 		</style>
 	</head>
 	<body>
 		<div class="page">
-			<header class="site-header">
-				<div class="brand">
-					<img src="/TerryBuiltWhite.png" alt="Terry Built" />
-				</div>
-				<nav class="nav" aria-label="Primary">
-					{nav.map((item) => (
-						<a
-							class={normalizedPath === normalizePath(item.href) ? "is-active" : ""}
-							href={item.href}
-						>
-							{item.label}
-						</a>
-					))}
-				</nav>
-				<a class="header-cta" href="/contact">Let's Talk</a>
-			</header>
 			<header class="mobile-header">
-				<button
-					class="mobile-menu-toggle"
-					type="button"
-					aria-label="Toggle navigation menu"
-					aria-expanded="false"
-					aria-controls="mobile-menu"
-					data-mobile-menu-toggle
-				>
-					<span></span>
-					<span></span>
-					<span></span>
-				</button>
-				<a class="mobile-brand" href="/" aria-label="Terry Built home">
-					<img src="/TerryBuiltWhite.png" alt="Terry Built" />
-				</a>
-				<a class="mobile-phone-icon" href={contactPhoneHref} aria-label={`Call ${contactPhoneText}`}>
-					<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-						<path
-							fill="currentColor"
-							d="M6.62 10.79a15.82 15.82 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 .98-.24c1.08.33 2.24.51 3.44.51a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.3 21 3 13.7 3 4.5a1 1 0 0 1 1-1H7.3a1 1 0 0 1 1 1c0 1.2.18 2.36.51 3.44a1 1 0 0 1-.24.98l-1.95 1.87Z"
-						></path>
-					</svg>
-				</a>
-			</header>
-			<div class="mobile-menu-backdrop" data-mobile-backdrop hidden></div>
-			<aside class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
-				<div class="mobile-menu-head">
-					<button
-						class="mobile-menu-close"
-						type="button"
-						aria-label="Close navigation menu"
-						data-mobile-menu-close
-					>
-						X
-					</button>
+				<div class="header-inner">
+					<a class="mobile-brand" href="/" aria-label="Terry Built home">
+						<img src="/TerryBuiltWhite.png" alt="Terry Built" />
+					</a>
+					<div class="mobile-header-tools">
+						<PopMenu />
+						<CoolButton icon="phone" placement="left" text="208-215-3259"/>
+					</div>
 				</div>
-				<nav class="mobile-menu-nav" aria-label="Mobile navigation">
-					{nav.map((item) => (
-						<a
-							class={normalizedPath === normalizePath(item.href) ? "is-active" : ""}
-							href={item.href}
-						>
-							{item.label}
-						</a>
-					))}
-				</nav>
-				<a class="mobile-menu-cta" href={contactPhoneHref}>
-					<span>Call Us</span>
-					<strong>{contactPhoneText}</strong>
-				</a>
-			</aside>
+			</header>
 			<main id={`${title}-container`}>
 				<slot />
 			</main>
 			<footer class="site-footer">
 				<span>© 2026 Terry Built LLC.</span>
 				<span>
-					Ready to start? <span class="accent"><a href="mailto:terrybuiltllc@gmail.com">terrybuiltllc@gmail.com</a></span>
+					Ready to start?
+					<span class="accent"><a href="mailto:terrybuiltllc@gmail.com">terrybuiltllc@gmail.com</a></span>
 				</span>
 			</footer>
 		</div>
-		<script is:inline>
-			const mobileMenuButton = document.querySelector("[data-mobile-menu-toggle]");
-			const mobileMenuCloseButton = document.querySelector("[data-mobile-menu-close]");
-			const mobileMenu = document.querySelector("[data-mobile-menu]");
-			const mobileBackdrop = document.querySelector("[data-mobile-backdrop]");
-
-			if (mobileMenuButton && mobileMenu && mobileBackdrop) {
-				const menuLinks = mobileMenu.querySelectorAll("a");
-
-				const setMenuOpen = (isOpen) => {
-					mobileMenuButton.classList.toggle("is-open", isOpen);
-					mobileMenu.classList.toggle("is-open", isOpen);
-					mobileBackdrop.hidden = !isOpen;
-					mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
-					mobileMenu.setAttribute("aria-hidden", String(!isOpen));
-					document.body.classList.toggle("mobile-menu-open", isOpen);
-				};
-
-				mobileMenuButton.addEventListener("click", () => {
-					const isOpen = mobileMenuButton.getAttribute("aria-expanded") === "true";
-					setMenuOpen(!isOpen);
-				});
-
-				if (mobileMenuCloseButton) {
-					mobileMenuCloseButton.addEventListener("click", () => setMenuOpen(false));
-				}
-
-				mobileBackdrop.addEventListener("click", () => setMenuOpen(false));
-
-				menuLinks.forEach((link) => {
-					link.addEventListener("click", () => setMenuOpen(false));
-				});
-
-				window.addEventListener("keydown", (event) => {
-					if (event.key === "Escape") {
-						setMenuOpen(false);
-					}
-				});
-
-				window.addEventListener("resize", () => {
-					if (window.innerWidth > 980) {
-						setMenuOpen(false);
-					}
-				});
-			}
-		</script>
 	</body>
 </html>

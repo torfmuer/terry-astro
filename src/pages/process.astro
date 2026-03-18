@@ -1,0 +1,397 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles } from "@lucide/astro";
+---
+
+<SiteLayout title="Terry Construction — Our Process" description="From first conversation to final walkthrough — our six-step process ensures every build is planned, precise, and built to last.">
+
+	<section class="hero-banner process-hero">
+		<div class="section-title hero-content">
+			<span class="eyebrow">Our Process</span>
+			<h1>Built on planning. Delivered with precision.</h1>
+			<p class="lead">
+				Every project follows the same proven six-step process — so you always know what's happening, what's next, and exactly what it costs.
+			</p>
+		</div>
+	</section>
+
+	<!-- Timeline -->
+	<section class="timeline-section">
+		<div class="timeline">
+
+			<div class="timeline-step">
+				<div class="step-marker">
+					<span class="step-number">01</span>
+					<div class="step-icon"><MessageSquare size="22" /></div>
+				</div>
+				<div class="step-card textured-panel step-panel--a">
+					<div class="step-content">
+						<h2>The Initial Consultation</h2>
+						<p>
+							Every great project starts with a conversation. We begin by documenting your space with "before" photos and taking detailed notes on your specific goals and concerns. We listen first to ensure we're building exactly what you need.
+						</p>
+					</div>
+					<div class="step-image">
+						<img src="/InsideHomeRenovation.JPG" alt="Initial consultation and space documentation" loading="lazy" />
+					</div>
+				</div>
+			</div>
+
+			<div class="timeline-step">
+				<div class="step-marker">
+					<span class="step-number">02</span>
+					<div class="step-icon"><Ruler size="22" /></div>
+				</div>
+				<div class="step-card textured-panel step-panel--b">
+					<div class="step-content">
+						<h2>Design & Budget Alignment</h2>
+						<p>
+							We collaborate with you to refine a design that is both cost-effective and true to your vision. Whether we're working from professional blueprints or homeowner-supplied drawings, we thoroughly proof every detail to ensure the plan is solid before we break ground.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="timeline-step">
+				<div class="step-marker">
+					<span class="step-number">03</span>
+					<div class="step-icon"><FileCheck size="22" /></div>
+				</div>
+				<div class="step-card textured-panel step-panel--a">
+					<div class="step-content">
+						<h2>Transparent Agreements</h2>
+						<p>
+							Surprises are for birthdays, not construction budgets. Once the direction is set, we provide a clear contract with a firm price. We discuss timelines and payment schedules upfront, so everyone is on the same page before the first tool is ever lifted.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="timeline-step">
+				<div class="step-marker">
+					<span class="step-number">04</span>
+					<div class="step-icon"><Hammer size="22" /></div>
+				</div>
+				<div class="step-card textured-panel step-panel--b">
+					<div class="step-content">
+						<h2>Strategic Construction</h2>
+						<p>
+							The secret to a "hiccup-free" job is forward thinking. We don't just focus on the task at hand; we think three trades ahead. By anticipating how the framing affects the plumbing, or how the electrical impacts the finish carpentry, we ensure a seamless flow from start to finish.
+						</p>
+					</div>
+					<div class="step-image">
+						<img src="/src/images/Overhang7.JPG" alt="Active construction with strategic planning" loading="lazy" />
+					</div>
+				</div>
+			</div>
+
+			<div class="timeline-step">
+				<div class="step-marker">
+					<span class="step-number">05</span>
+					<div class="step-icon"><ClipboardCheck size="22" /></div>
+				</div>
+				<div class="step-card textured-panel step-panel--a">
+					<div class="step-content">
+						<h2>Inspections & Quality Control</h2>
+						<p>
+							Integrity is non-negotiable. We maintain proactive, professional relationships with inspectors to ensure every stage of your build meets or exceeds local codes. We build things to last, which means doing it right the first time.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="timeline-step">
+				<div class="step-marker">
+					<span class="step-number">06</span>
+					<div class="step-icon"><Sparkles size="22" /></div>
+				</div>
+				<div class="step-card textured-panel step-panel--b">
+					<div class="step-content">
+						<h2>The Finishing Touches</h2>
+						<p>
+							The final 5% of a project is where most contractors lose steam — but it's where we shine. We personally obsess over the finer details that define the quality of the work. We don't just finish the job; we master the details to ensure a flawless result.
+						</p>
+					</div>
+					<div class="step-image">
+						<img src="/src/images/BackpatioUpgrade.JPG" alt="Finished project with attention to detail" loading="lazy" />
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="cta-banner textured-panel">
+		<div class="section-title cta-content">
+			<span class="eyebrow">Step One Starts Here</span>
+			<h2>Ready for your consultation?</h2>
+			<p>Tell us about your project and we'll walk you through the rest.</p>
+			<div class="button-row">
+				<a class="btn primary" href="/contact">Start a Project</a>
+				<a class="btn secondary" href="tel:+12082153259">Call 208-215-3259</a>
+			</div>
+		</div>
+	</section>
+
+</SiteLayout>
+
+<style>
+	/* Hero */
+	.process-hero {
+		background:
+			linear-gradient(105deg, rgba(22, 28, 34, 0.88) 10%, rgba(22, 28, 34, 0.55) 70%),
+			url("/src/images/FrontroomFraming1.JPG") center / cover no-repeat;
+		min-height: 30dvh;
+	}
+
+	/* Textured panels */
+	.textured-panel {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+	}
+
+	.textured-panel > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Timeline */
+	.timeline-section {
+		padding: 0;
+	}
+
+	.timeline {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+		position: relative;
+	}
+
+	/* Vertical connecting line */
+	.timeline::before {
+		content: "";
+		position: absolute;
+		left: 23px;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		background: linear-gradient(
+			to bottom,
+			var(--accent) 0%,
+			rgba(215, 38, 56, 0.3) 30%,
+			rgba(215, 38, 56, 0.15) 70%,
+			var(--accent) 100%
+		);
+	}
+
+	/* Each step */
+	.timeline-step {
+		display: grid;
+		grid-template-columns: 48px 1fr;
+		gap: 24px;
+		align-items: start;
+	}
+
+	.step-marker {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		position: relative;
+	}
+
+	.step-number {
+		font-family: var(--heading-font);
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+		background: var(--paper);
+		padding: 2px 0;
+		position: relative;
+		z-index: 1;
+	}
+
+	.step-icon {
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		background: var(--paper);
+		border: 2px solid var(--accent);
+		display: grid;
+		place-items: center;
+		color: var(--accent);
+		position: relative;
+		z-index: 1;
+		transition: background 0.25s ease, color 0.25s ease;
+	}
+
+	.timeline-step:hover .step-icon {
+		background: var(--accent);
+		color: #ffffff;
+	}
+
+	/* Step card */
+	.step-card {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0;
+		padding: 0;
+	}
+
+	.step-card:has(.step-image) {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.step-content {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: clamp(20px, 3vw, 36px);
+		justify-content: center;
+	}
+
+	.step-content h2 {
+		font-size: clamp(1.4rem, 3vw, 1.8rem);
+	}
+
+	.step-content p {
+		font-size: 0.95rem;
+		line-height: 1.7;
+	}
+
+	.step-image {
+		position: relative;
+		min-height: 240px;
+		overflow: hidden;
+	}
+
+	.step-image img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* Panel texture alternation */
+	.step-panel--a {
+		background:
+			linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(246, 247, 249, 0.96)),
+			var(--paper);
+	}
+
+	.step-panel--a::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px),
+			linear-gradient(180deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px);
+		background-size: 26px 26px;
+		opacity: 0.5;
+		z-index: 0;
+	}
+
+	.step-panel--b {
+		background: linear-gradient(110deg, #ffffff 0%, #f6f7f9 100%);
+	}
+
+	.step-panel--b::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px),
+			linear-gradient(180deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px);
+		background-size: 26px 26px;
+		opacity: 0.5;
+		z-index: 0;
+	}
+
+	/* CTA Banner */
+	.cta-banner {
+		padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 48px);
+		background:
+			radial-gradient(circle at 20% 80%, rgba(215, 38, 56, 0.1), transparent 40%),
+			radial-gradient(circle at 80% 20%, rgba(215, 38, 56, 0.06), transparent 40%),
+			linear-gradient(135deg, var(--header) 0%, #1a1f27 100%);
+		text-align: center;
+	}
+
+	.cta-banner::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+			linear-gradient(180deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+		background-size: 24px 24px;
+		z-index: 0;
+	}
+
+	.cta-content {
+		align-items: center;
+	}
+
+	.cta-banner h2 {
+		color: #ffffff;
+	}
+
+	.cta-banner p {
+		color: rgba(255, 255, 255, 0.75);
+		max-width: 520px;
+	}
+
+	.cta-banner .eyebrow {
+		color: #ff7884;
+	}
+
+	.cta-banner .btn.secondary {
+		background: rgba(255, 255, 255, 0.08);
+		border-color: rgba(255, 255, 255, 0.3);
+		color: #ffffff;
+	}
+
+	.cta-banner .btn.secondary:hover {
+		background: rgba(255, 255, 255, 0.16);
+		border-color: rgba(255, 255, 255, 0.5);
+	}
+
+	/* Responsive */
+	@media (max-width: 980px) {
+		.step-card:has(.step-image) {
+			grid-template-columns: 1fr;
+		}
+
+		.step-image {
+			min-height: 220px;
+			order: -1;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.timeline::before {
+			display: none;
+		}
+
+		.timeline-step {
+			grid-template-columns: 1fr;
+			gap: 12px;
+		}
+
+		.step-marker {
+			flex-direction: row;
+			gap: 12px;
+		}
+
+		.step-icon {
+			width: 40px;
+			height: 40px;
+		}
+	}
+</style>

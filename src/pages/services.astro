@@ -1,12 +1,356 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import CoolButton from "../components/coolButton.astro";
 ---
 
-<SiteLayout title="Terry Construction — Services" description="Services page work in progress.">
-	<p>1. What are the top 3-6 services you want to prioritize?</p>
-	<p>2. Which service should be your flagship offer?</p>
-	<p>3. What is included and excluded in each service?</p>
-	<p>4. Do you want starting price ranges shown for any services?</p>
-	<p>5. What are the typical timelines for each service type?</p>
-	<p>6. What should the primary call to action be on this page?</p>
+<SiteLayout title="Terry Construction — Services" description="From foundations to finishing touches. Interior remodels, exterior enhancements, commercial build-outs, and custom additions.">
+
+	<section class="hero-banner services-hero">
+		<div class="section-title hero-content">
+			<span class="eyebrow">Our Services</span>
+			<h1>From Foundations to Finishing Touches</h1>
+			<p class="lead">
+				Whether you're looking to reinvent your interior or expand your footprint, we provide a seamless, forward-thinking approach to every build.
+			</p>
+			<div class="button-row">
+				<a class="btn primary" href="/contact">Start a Project</a>
+				<a class="btn secondary" href="/projects">View Our Work</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Service 1: Interior Remodels -->
+	<section class="service-block textured-panel service-panel--grid">
+		<div class="service-content">
+			<div class="section-title">
+				<span class="service-number">01</span>
+				<span class="eyebrow">Residential</span>
+				<h2>Major Interior Remodels</h2>
+				<p class="lead">
+					We specialize in complete interior transformations. We don't just "update" rooms — we expertly redesign and rebuild them to fit your modern lifestyle.
+				</p>
+			</div>
+			<div class="service-details">
+				<div class="detail-card">
+					<h3>Kitchens & Bathrooms</h3>
+					<p>The heart of the home, built for beauty and durability.</p>
+				</div>
+				<div class="detail-card">
+					<h3>Basements & Living Spaces</h3>
+					<p>Turning underutilized square footage into premium living areas.</p>
+				</div>
+				<div class="detail-card">
+					<h3>Accessory Dwelling Units</h3>
+					<p>Creating fully functional, code-compliant secondary suites.</p>
+				</div>
+			</div>
+			<div class="button-row">
+				<a href="/contact"><CoolButton icon="arrow" placement="right" text="Get a Quote" variant="light" /></a>
+			</div>
+		</div>
+		<div class="service-image">
+			<img src="/InsideHomeRenovation.JPG" alt="Interior remodel in progress" loading="lazy" />
+		</div>
+	</section>
+
+	<!-- Service 2: Exterior Enhancements -->
+	<section class="service-block textured-panel service-panel--diagonal">
+		<div class="service-image">
+			<img src="/src/images/Overhang1.JPG" alt="Custom covered patio overhang" loading="lazy" />
+		</div>
+		<div class="service-content">
+			<div class="section-title">
+				<span class="service-number">02</span>
+				<span class="eyebrow">Curb Appeal</span>
+				<h2>Exterior Enhancements</h2>
+				<p class="lead">
+					Your home's exterior should be its best first impression. Our exterior services focus on boosting curb appeal while ensuring your home is protected from the elements.
+				</p>
+			</div>
+			<div class="service-details">
+				<div class="detail-card">
+					<h3>Custom Decks & Patios</h3>
+					<p>Inviting outdoor spaces designed for entertaining.</p>
+				</div>
+				<div class="detail-card">
+					<h3>Siding, Windows & Doors</h3>
+					<p>Premium, energy-efficient installations that last.</p>
+				</div>
+				<div class="detail-card">
+					<h3>Masonry</h3>
+					<p>High-quality stonework and features that add timeless character.</p>
+				</div>
+			</div>
+			<div class="button-row">
+				<a href="/contact"><CoolButton icon="arrow" placement="right" text="Get a Quote" variant="light" /></a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Service 3: Commercial -->
+	<section class="service-block textured-panel service-panel--grid">
+		<div class="service-content">
+			<div class="section-title">
+				<span class="service-number">03</span>
+				<span class="eyebrow">Commercial</span>
+				<h2>Commercial & Tenant Improvements</h2>
+				<p class="lead">
+					We partner with business owners and property managers to deliver high-quality commercial remodels. We understand that in business, "time is money," so we prioritize efficiency and code compliance to get your operations up and running.
+				</p>
+			</div>
+			<div class="service-details">
+				<div class="detail-card">
+					<h3>Office & Retail Build-outs</h3>
+					<p>Attractive spaces that support your brand.</p>
+				</div>
+				<div class="detail-card">
+					<h3>Tenant Improvements</h3>
+					<p>Modifications tailored to specific business needs and customer satisfaction.</p>
+				</div>
+			</div>
+			<div class="button-row">
+				<a href="/contact"><CoolButton icon="arrow" placement="right" text="Get a Quote" variant="light" /></a>
+			</div>
+		</div>
+		<div class="service-image">
+			<img src="/src/images/Classroom3.JPG" alt="Completed science lab build-out" loading="lazy" />
+		</div>
+	</section>
+
+	<!-- Service 4: Additions & Structures -->
+	<section class="service-block textured-panel service-panel--diagonal">
+		<div class="service-image">
+			<img src="/src/images/ChickenCoop14.JPG" alt="Custom chicken coop structure" loading="lazy" />
+		</div>
+		<div class="service-content">
+			<div class="section-title">
+				<span class="service-number">04</span>
+				<span class="eyebrow">Expand Your Space</span>
+				<h2>Custom Additions & Backyard Structures</h2>
+				<p class="lead">
+					From expanding your living room to housing your hobby, we build thoughtful additions that maximize your property's potential.
+				</p>
+			</div>
+			<div class="service-details">
+				<div class="detail-card">
+					<h3>Home Expansions</h3>
+					<p>Seamless additions that look like they were always part of the original house.</p>
+				</div>
+				<div class="detail-card">
+					<h3>Outdoor Living</h3>
+					<p>Elegant pergolas and practical lean-tos.</p>
+				</div>
+				<div class="detail-card">
+					<h3>Custom Structures</h3>
+					<p>High-end backyard builds, including custom chicken coops and outbuildings.</p>
+				</div>
+			</div>
+			<div class="button-row">
+				<a href="/contact"><CoolButton icon="arrow" placement="right" text="Get a Quote" variant="light" /></a>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Banner -->
+	<section class="cta-banner textured-panel">
+		<div class="section-title cta-content">
+			<span class="eyebrow">Ready to Build?</span>
+			<h2>Let's talk about your project.</h2>
+			<p>Share the essentials and we'll follow up with clear next steps — no pressure, no surprises.</p>
+			<div class="button-row">
+				<a class="btn primary" href="/contact">Start a Project</a>
+				<a class="btn secondary" href="tel:+12082153259">Call 208-215-3259</a>
+			</div>
+		</div>
+	</section>
+
 </SiteLayout>
+
+<style>
+	/* Hero */
+	.services-hero {
+		background:
+			linear-gradient(105deg, rgba(22, 28, 34, 0.85) 10%, rgba(22, 28, 34, 0.5) 70%),
+			url("/src/images/Overhang1.JPG") center / cover no-repeat;
+	}
+
+	/* Shared textured panel setup */
+	.textured-panel {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+	}
+
+	.textured-panel > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Service blocks */
+	.service-block {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0;
+		padding: 0;
+		align-items: stretch;
+	}
+
+	.service-content {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		padding: clamp(24px, 4vw, 48px);
+		justify-content: center;
+	}
+
+	.service-image {
+		position: relative;
+		min-height: 380px;
+		overflow: hidden;
+	}
+
+	.service-image img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* Service number accent */
+	.service-number {
+		font-family: var(--heading-font);
+		font-size: clamp(3rem, 5vw, 4.5rem);
+		font-weight: 700;
+		line-height: 1;
+		color: rgba(215, 38, 56, 0.1);
+		letter-spacing: -0.02em;
+	}
+
+	/* Detail cards */
+	.service-details {
+		display: grid;
+		gap: 12px;
+	}
+
+	.detail-card {
+		padding: 16px 18px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--soft);
+		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.detail-card:hover {
+		border-color: var(--accent);
+		box-shadow: 0 2px 12px rgba(215, 38, 56, 0.08);
+	}
+
+	.detail-card h3 {
+		font-size: 1.1rem;
+		margin-bottom: 4px;
+	}
+
+	.detail-card p {
+		font-size: 0.92rem;
+	}
+
+	/* Panel texture variations */
+	.service-panel--grid {
+		background:
+			linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(246, 247, 249, 0.96)),
+			var(--paper);
+	}
+
+	.service-panel--grid::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px),
+			linear-gradient(180deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px);
+		background-size: 28px 28px;
+		opacity: 0.5;
+		z-index: 0;
+	}
+
+	.service-panel--diagonal {
+		background:
+			linear-gradient(110deg, #ffffff 0%, #f6f7f9 100%);
+	}
+
+	.service-panel--diagonal::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px),
+			linear-gradient(180deg, rgba(30, 37, 44, 0.05) 1px, transparent 1px);
+		background-size: 26px 26px;
+		opacity: 0.5;
+		z-index: 0;
+	}
+
+	/* CTA Banner */
+	.cta-banner {
+		padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 48px);
+		background:
+			radial-gradient(circle at 20% 80%, rgba(215, 38, 56, 0.1), transparent 40%),
+			radial-gradient(circle at 80% 20%, rgba(215, 38, 56, 0.06), transparent 40%),
+			linear-gradient(135deg, var(--header) 0%, #1a1f27 100%);
+		text-align: center;
+	}
+
+	.cta-banner::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+			linear-gradient(180deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+		background-size: 24px 24px;
+		z-index: 0;
+	}
+
+	.cta-content {
+		align-items: center;
+	}
+
+	.cta-banner h2 {
+		color: #ffffff;
+	}
+
+	.cta-banner p {
+		color: rgba(255, 255, 255, 0.75);
+		max-width: 520px;
+	}
+
+	.cta-banner .eyebrow {
+		color: #ff7884;
+	}
+
+	.cta-banner .btn.secondary {
+		background: rgba(255, 255, 255, 0.08);
+		border-color: rgba(255, 255, 255, 0.3);
+		color: #ffffff;
+	}
+
+	.cta-banner .btn.secondary:hover {
+		background: rgba(255, 255, 255, 0.16);
+		border-color: rgba(255, 255, 255, 0.5);
+	}
+
+	/* Responsive */
+	@media (max-width: 980px) {
+		.service-block {
+			grid-template-columns: 1fr;
+		}
+
+		.service-image {
+			min-height: 260px;
+			order: -1;
+		}
+	}
+</style>
