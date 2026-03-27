@@ -660,7 +660,27 @@ const contactPhoneHref = "tel:+15550102400";
 		</style>
 	</head>
 	<body>
-		<div class="page">
+		<!-- Auth Gate -->
+		<div id="auth-gate">
+			<div class="gate-card">
+				<div class="gate-badge">UNDER CONSTRUCTION</div>
+				<h1 class="gate-title">Site Preview</h1>
+				<p class="gate-subtitle">This site is currently under construction.<br/>Enter credentials to preview.</p>
+				<form id="gate-form" autocomplete="off">
+					<label class="gate-input">
+						Username
+						<input type="text" id="gate-user" placeholder="Username" autocomplete="off" />
+					</label>
+					<label class="gate-input">
+						Password
+						<input type="password" id="gate-pass" placeholder="Password" autocomplete="off" />
+					</label>
+					<p id="gate-error" hidden>Invalid credentials. Try again.</p>
+					<button type="submit" class="btn primary gate-btn">Login</button>
+				</form>
+			</div>
+		</div>
+		<div class="page" id="site-content" style="display:none;">
 			<header class="mobile-header">
 				<div class="header-inner">
 					<a class="mobile-brand" href="/" aria-label="Terry Built home">
@@ -683,5 +703,126 @@ const contactPhoneHref = "tel:+15550102400";
 				</span>
 			</footer>
 		</div>
+		<style is:global>
+			#auth-gate {
+				position: fixed;
+				inset: 0;
+				z-index: 9999;
+				background: linear-gradient(135deg, #0f1115 0%, #1a1d24 100%);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 20px;
+			}
+			#auth-gate.hidden { display: none; }
+			.gate-card {
+				background: rgba(255,255,255,0.04);
+				border: 1px solid rgba(255,255,255,0.1);
+				border-radius: 12px;
+				padding: 48px 40px;
+				max-width: 400px;
+				width: 100%;
+				text-align: center;
+				display: flex;
+				flex-direction: column;
+				gap: 20px;
+			}
+			.gate-badge {
+				display: inline-block;
+				align-self: center;
+				font-family: var(--heading-font);
+				font-size: 0.7rem;
+				font-weight: 700;
+				letter-spacing: 0.18em;
+				color: var(--accent);
+				border: 1px solid rgba(215,38,56,0.4);
+				padding: 6px 16px;
+				border-radius: 20px;
+				background: rgba(215,38,56,0.08);
+			}
+			.gate-title {
+				font-family: var(--heading-font);
+				color: #ffffff;
+				font-size: 2rem;
+				margin: 0;
+			}
+			.gate-subtitle {
+				color: rgba(255,255,255,0.55);
+				font-size: 0.92rem;
+				margin: 0;
+				line-height: 1.5;
+			}
+			#gate-form {
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+				margin-top: 8px;
+				text-align: left;
+			}
+			.gate-input {
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+				font-size: 0.82rem;
+				font-weight: 600;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: rgba(255,255,255,0.5);
+			}
+			.gate-input input {
+				padding: 12px 14px;
+				border-radius: 6px;
+				border: 1px solid rgba(255,255,255,0.15);
+				background: rgba(255,255,255,0.06);
+				color: #ffffff;
+				font-family: inherit;
+				font-size: 0.95rem;
+				transition: border-color 0.15s ease;
+			}
+			.gate-input input:focus {
+				outline: none;
+				border-color: var(--accent);
+				box-shadow: 0 0 0 2px rgba(215,38,56,0.2);
+			}
+			.gate-input input::placeholder { color: rgba(255,255,255,0.2); }
+			.gate-btn {
+				width: 100%;
+				margin-top: 6px;
+				justify-content: center;
+				padding: 14px;
+				font-size: 0.95rem;
+				cursor: pointer;
+			}
+			#gate-error {
+				color: #ff6b7a;
+				font-size: 0.85rem;
+				margin: 0;
+				text-align: center;
+			}
+			#gate-error[hidden] { display: none; }
+		</style>
+		<script is:inline>
+			(function() {
+				var KEY = 'tb_preview_auth';
+				var gate = document.getElementById('auth-gate');
+				var content = document.getElementById('site-content');
+				if (sessionStorage.getItem(KEY) === '1') {
+					gate.classList.add('hidden');
+					content.style.display = '';
+				}
+				document.getElementById('gate-form').addEventListener('submit', function(e) {
+					e.preventDefault();
+					var u = document.getElementById('gate-user').value;
+					var p = document.getElementById('gate-pass').value;
+					if (u === 'Matt123' && p === '89&wnH71_') {
+						sessionStorage.setItem(KEY, '1');
+						gate.classList.add('hidden');
+						content.style.display = '';
+					} else {
+						document.getElementById('gate-error').hidden = false;
+					}
+				});
+			})();
+		</script>
 	</body>
 </html>
