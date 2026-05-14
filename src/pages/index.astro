@@ -172,29 +172,39 @@ const featured = allProjects.slice(0, 2);
 			<p>Share the essentials and we will follow up with clear next steps.</p>
 		</div>
 		<div class="split content-split">
-			<form class="form content-list">
+			<form class="form content-list" action="/api/contact" method="post" data-contact-form>
+				<label class="input form-honeypot">
+					Company
+					<input type="text" name="company" tabindex="-1" autocomplete="off" />
+				</label>
 				<label class="input">
 					Full name
-					<input type="text" name="name" placeholder="Jordan Lee" />
+					<input type="text" name="name" placeholder="Jordan Lee" autocomplete="name" required />
 				</label>
 				<label class="input">
 					Email address
-					<input type="email" name="email" placeholder="jordan@email.com" />
+					<input type="email" name="email" placeholder="jordan@email.com" autocomplete="email" required />
+				</label>
+				<label class="input">
+					Phone number
+					<input type="tel" name="phone" placeholder="(208) 555-0100" autocomplete="tel" />
 				</label>
 				<label class="input">
 					Project type
-					<select name="service">
+					<select name="service" required>
 						<option>Kitchen or bath remodel</option>
 						<option>Home addition</option>
+						<option>Deck or exterior structure</option>
 						<option>Light commercial build</option>
 						<option>Other construction project</option>
 					</select>
 				</label>
 				<label class="input">
 					Project details
-					<textarea name="details" placeholder="Tell us about your goals, timeline, and location."></textarea>
+					<textarea name="details" placeholder="Tell us about your goals, timeline, and location." required></textarea>
 				</label>
 				<button class="btn primary" type="submit">Send Inquiry</button>
+				<p class="form-message" data-contact-message aria-live="polite"></p>
 			</form>
 			<div
 				class="section-photo home-contact-photo"
@@ -204,6 +214,55 @@ const featured = allProjects.slice(0, 2);
 		</div>
 	</section>
 </SiteLayout>
+
+<script>
+	const contactForm = document.querySelector<HTMLFormElement>("[data-contact-form]");
+	const contactMessage = document.querySelector<HTMLElement>("[data-contact-message]");
+
+	contactForm?.addEventListener("submit", async (event) => {
+		event.preventDefault();
+
+		const submitButton = contactForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+		const originalText = submitButton?.textContent ?? "Send Inquiry";
+
+		if (contactMessage) {
+			contactMessage.textContent = "";
+			contactMessage.className = "form-message";
+		}
+
+		submitButton?.setAttribute("disabled", "true");
+		if (submitButton) submitButton.textContent = "Sending...";
+
+		try {
+			const response = await fetch(contactForm.action, {
+				method: "POST",
+				body: new FormData(contactForm),
+				headers: { Accept: "application/json" },
+			});
+
+			const result = await response.json().catch(() => ({}));
+
+			if (!response.ok) {
+				throw new Error(result.error || "Unable to send your inquiry. Please try again.");
+			}
+
+			contactForm.reset();
+			if (contactMessage) {
+				contactMessage.textContent = "Your inquiry was sent. We'll follow up within two business days.";
+				contactMessage.className = "form-message is-success";
+			}
+		} catch (err) {
+			if (contactMessage) {
+				contactMessage.textContent =
+					err instanceof Error ? err.message : "Something went wrong. Please try again.";
+				contactMessage.className = "form-message is-error";
+			}
+		} finally {
+			submitButton?.removeAttribute("disabled");
+			if (submitButton) submitButton.textContent = originalText;
+		}
+	});
+</script>
 
 	<style>
 		.twoColumn {
@@ -309,7 +368,28 @@ const featured = allProjects.slice(0, 2);
 			z-index: 0;
 		}
 
-.contact-section::before {
+		.form-honeypot {
+			position: absolute;
+			left: -9999px;
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		.form-message {
+			margin: 0;
+			font-weight: 600;
+			color: var(--muted);
+		}
+
+		.form-message.is-success {
+			color: #216e3a;
+		}
+
+		.form-message.is-error {
+			color: var(--accent);
+		}
+
+		.contact-section::before {
 			content: "";
 			position: absolute;
 			inset: 0;

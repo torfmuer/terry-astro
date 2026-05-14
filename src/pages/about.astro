@@ -1,12 +1,101 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { Image } from "astro:assets";
+import MAtthewandNatalie from "../images/MAtthewandNatalie.JPEG";
 ---
 
-<SiteLayout title="Terry Construction — About" description="About page work in progress.">
-	<p>1. What is your company story in 3-5 sentences?</p>
-	<p>2. What makes your company different from local competitors?</p>
-	<p>3. Which credentials should we show here (license, insurance, certifications)?</p>
-	<p>4. Who are the key team members to feature by name and role?</p>
-	<p>5. What service areas should be listed?</p>
-	<p>6. Which trust signals should be included (reviews, awards, partner logos)?</p>
+<SiteLayout title="Terry Built LLC — About" description="The story behind Terry Built LLC — founded on a simple conviction: treat every project as if it were my own home.">
+
+	<section class="about-hero">
+		<div class="section-title">
+			<span class="eyebrow">Our Story</span>
+			<h1>Built on conviction.</h1>
+			<p class="lead">
+				Treat every project as if it were my own home. That's not a slogan — it's how Terry Built LLC was founded, and how every job gets done.
+			</p>
+		</div>
+	</section>
+
+	<section class="about-body">
+		<div class="split content-split">
+			<div class="about-image">
+				<Image src={MAtthewandNatalie} alt="Matthew and Natalie" loading="lazy" />
+			</div>
+			<div class="about-copy">
+				<span class="eyebrow">About Terry Built LLC</span>
+				<p>Terry Built LLC was founded on a simple conviction: treat every project as if it were my own home.</p>
+				<p>What started as small-scale handyman work quickly revealed itself as something more. My skills, my standards, and my drive pushed me toward larger, more complex projects — and in 2022, I found the mentor who would shape the next chapter of my career.</p>
+				<p>At a job site on E. Foster Street, I met Louie Zember — a 73-year-old master builder from Orange County with decades of experience building custom beach homes, schools, and hospitals. Louie had retired to North Idaho, but his calling never left him. He continued serving his community and those in need, and it was under his guidance that I learned what it truly means to run a job: with skill, integrity, and accountability to the people who trust you.</p>
+				<p>I spent four years working alongside Louie, building everything from decks and mailboxes to a private school. That foundation — both technical and ethical — is the backbone of Terry Built today.</p>
+				<p>In January 2024, I obtained my contractor's license and insurance, and launched Terry Built LLC with my wife by my side managing the books and office operations. My brother Benjamin joins me on projects when the work allows, and I hope one day that collaboration grows into something lasting.</p>
+				<p>I believe if God put this work in front of me, it's mine to do well. That belief drives every estimate, every nail, and every conversation with a client.</p>
+				<p class="closing">No matter the size of the job — you'll get my best.</p>
+				<div class="button-row" style="margin-top: 8px;">
+					<a class="btn primary" href="/contact">Start Your Project</a>
+					<a class="btn secondary" href="/projects">See Our Work</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
 </SiteLayout>
+
+<style>
+	.about-hero {
+		background: #ffffff;
+		padding: 80px var(--page-pad) 48px;
+	}
+
+	.about-hero .eyebrow {
+		margin-top: 24px;
+	}
+
+	.about-body .content-split {
+		align-items: start;
+	}
+
+	.about-image {
+		border-radius: var(--radius-sm);
+		overflow: hidden;
+		flex-shrink: 0;
+		border: 1px solid var(--border);
+	}
+
+	.about-image img {
+		width: 100%;
+		height: 100%;
+		min-height: 480px;
+		object-fit: cover;
+		display: block;
+	}
+
+	.about-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.about-copy p {
+		color: var(--muted);
+		line-height: 1.75;
+	}
+
+	.closing {
+		font-family: var(--heading-font);
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: var(--ink) !important;
+		border-left: 3px solid var(--accent);
+		padding-left: 16px;
+	}
+
+	.split {
+		gap: 56px;
+	}
+
+	@media (max-width: 860px) {
+		.about-image img {
+			min-height: 280px;
+		}
+	}
+</style>

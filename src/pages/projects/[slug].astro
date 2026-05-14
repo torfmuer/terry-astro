@@ -1,8 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { Quote, ChevronLeft, ChevronRight, X, ArrowLeft, Expand } from "@lucide/astro";
-import CoolButton from "../../components/coolButton.astro";
+import { ChevronLeft, ChevronRight, X, ArrowLeft, Expand } from "@lucide/astro";
 import { allProjects } from "../../data/projects";
 
 export function getStaticPaths() {
@@ -50,14 +49,6 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 					<span class="meta-label">Timeline</span>
 					<p>{project.duration}</p>
 				</div>
-			</div>
-			<!-- Testimonial inline -->
-			<div class="testimonial-inline">
-				<Quote size="20" class="inline-quote-icon" />
-				<blockquote>
-					<p>"{project.quote}"</p>
-					<cite>— {project.client}</cite>
-				</blockquote>
 			</div>
 		</div>
 
@@ -217,7 +208,7 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 	/* Two-column top section */
 	.project-top {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 2fr 3fr;
 		gap: 32px;
 		align-items: start;
 	}

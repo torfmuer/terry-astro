@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CoolButton from "../components/coolButton.astro";
-import { Quote, ArrowRight } from "@lucide/astro";
+import { ArrowRight } from "@lucide/astro";
 import { allProjects } from "../data/projects";
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG}', { eager: true });
@@ -13,8 +13,6 @@ const projects = allProjects.map((p) => ({
 	tag: p.tag,
 	before: p.gallery[0]?.src ?? "",
 	after: p.gallery[1]?.src ?? "",
-	quote: p.quote,
-	client: p.client,
 }));
 ---
 
@@ -50,12 +48,9 @@ const projects = allProjects.map((p) => ({
 						</div>
 					</div>
 					<div class="project-info">
-						<h3>{project.title}</h3>
-						<span class="project-tag">{project.tag}</span>
-						<div class="testimonial">
-							<Quote size="16" class="quote-icon" />
-							<p>"{project.quote}"</p>
-							<span class="client-name">— {project.client}</span>
+						<div class="project-title-row">
+							<h3>{project.title}</h3>
+							<span class="project-tag">{project.tag}</span>
 						</div>
 						<a href={`/projects/${project.slug}`} class="view-gallery-link">
 							<span>View Gallery</span>
@@ -70,7 +65,6 @@ const projects = allProjects.map((p) => ({
 	<!-- CTA -->
 	<section class="cta-banner textured-panel">
 		<div class="section-title cta-content">
-			<span class="eyebrow">Your Project Could Be Next</span>
 			<h2>Let's create your before & after.</h2>
 			<p>Every project in our portfolio started with a single conversation.</p>
 			<div class="button-row">
@@ -124,12 +118,6 @@ const projects = allProjects.map((p) => ({
 		display: flex;
 		flex-direction: column;
 		padding: 0;
-		transition: transform 0.25s ease, box-shadow 0.25s ease;
-	}
-
-	.project-card:hover {
-		transform: translateY(-4px);
-		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
 	}
 
 	/* Before/After images */
@@ -150,11 +138,6 @@ const projects = allProjects.map((p) => ({
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 0.4s ease;
-	}
-
-	.project-card:hover .ba-image img {
-		transform: scale(1.04);
 	}
 
 	.ba-label {
@@ -196,15 +179,23 @@ const projects = allProjects.map((p) => ({
 
 	/* Project info */
 	.project-info {
-		padding: 20px 22px 24px;
+		padding: 18px 22px 22px;
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
 		flex: 1;
 	}
 
-	.project-info h3 {
+	.project-title-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.project-title-row h3 {
 		font-size: 1.25rem;
+		margin: 0;
 	}
 
 	.project-tag {
@@ -222,39 +213,6 @@ const projects = allProjects.map((p) => ({
 		background: rgba(215, 38, 56, 0.06);
 	}
 
-	/* Testimonial */
-	.testimonial {
-		margin-top: 4px;
-		padding: 14px;
-		background: var(--soft);
-		border-radius: var(--radius-sm);
-		border-left: 3px solid var(--accent);
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-	}
-
-	.quote-icon {
-		color: var(--accent);
-		opacity: 0.4;
-		flex-shrink: 0;
-	}
-
-	.testimonial p {
-		font-size: 0.88rem;
-		line-height: 1.6;
-		font-style: italic;
-		color: var(--ink);
-	}
-
-	.client-name {
-		font-family: var(--heading-font);
-		font-size: 0.82rem;
-		font-weight: 600;
-		letter-spacing: 0.03em;
-		color: var(--muted);
-	}
-
 	/* View Gallery link */
 	.view-gallery-link {
 		display: inline-flex;
@@ -269,6 +227,16 @@ const projects = allProjects.map((p) => ({
 		text-transform: uppercase;
 		color: var(--accent);
 		transition: gap 0.2s ease;
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Stretched link — ::after covers the whole card so the entire card is clickable */
+	.view-gallery-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		/* expands to nearest positioned ancestor (.project-card via .textured-panel) */
 	}
 
 	.view-gallery-link:hover {

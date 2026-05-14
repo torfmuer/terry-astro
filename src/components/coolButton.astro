@@ -6,11 +6,11 @@ const { icon, placement, text, variant = 'dark' } = Astro.props;
 <button class={`phone-btn ${variant === 'light' ? 'phone-btn--light' : ''}`}>
   <span class="glow"></span>
   <span class="border-glow"></span>
-  {placement === 'left' && icon === 'phone' && <Phone size="18" class="phone-icon" />}
-  {placement === 'left' && icon === 'arrow' && <ArrowRight size="18" class="phone-icon" />}
+  {placement === 'left' && icon === 'phone' && <Phone size="18" class="btn-icon icon-phone" />}
+  {placement === 'left' && icon === 'arrow' && <ArrowRight size="18" class="btn-icon icon-arrow" />}
   <span class="label">{text}</span>
-  {placement === 'right' && icon === 'phone' && <Phone size="18" class="phone-icon" />}
-  {placement === 'right' && icon === 'arrow' && <ArrowRight size="18" class="phone-icon" />}
+  {placement === 'right' && icon === 'phone' && <Phone size="18" class="btn-icon icon-phone" />}
+  {placement === 'right' && icon === 'arrow' && <ArrowRight size="18" class="btn-icon icon-arrow" />}
 </button>
 
 <style>
@@ -78,15 +78,19 @@ const { icon, placement, text, variant = 'dark' } = Astro.props;
     opacity: 1;
   }
 
-  .phone-icon {
+  .btn-icon {
     position: relative;
     z-index: 1;
     flex-shrink: 0;
     transition: transform 0.3s ease;
   }
 
-  .phone-btn:hover .phone-icon {
-    transform: rotate(-8deg) scale(1.1);
+  .phone-btn:hover .icon-phone {
+    transform: rotate(-15deg) scale(1.1);
+  }
+
+  .phone-btn:hover .icon-arrow {
+    transform: translateX(4px);
   }
 
   .label {
