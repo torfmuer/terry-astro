@@ -16,14 +16,14 @@ const projects = allProjects.map((p) => ({
 }));
 ---
 
-<SiteLayout title="Terry Construction — Projects" description="Browse our portfolio of residential and commercial projects with before & after photos and client testimonials.">
+<SiteLayout title="Terry Construction — Projects" description="Browse our portfolio of residential and commercial projects with before & after photos.">
 
 	<section class="hero-banner projects-hero">
 		<div class="section-title hero-content">
 			<span class="eyebrow">Our Work</span>
 			<h1>Projects that speak for themselves.</h1>
 			<p class="lead">
-				Real transformations, real reviews. Browse our portfolio to see the before, the after, and what our clients have to say.
+				Real transformations. Browse our portfolio to see the before and after on every project.
 			</p>
 		</div>
 	</section>
@@ -281,10 +281,7 @@ const projects = allProjects.map((p) => ({
 	/* CTA Banner */
 	.cta-banner {
 		padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 48px);
-		background:
-			radial-gradient(circle at 20% 80%, rgba(215, 38, 56, 0.1), transparent 40%),
-			radial-gradient(circle at 80% 20%, rgba(215, 38, 56, 0.06), transparent 40%),
-			linear-gradient(135deg, var(--header) 0%, #1a1f27 100%);
+		background: linear-gradient(135deg, var(--header) 0%, #1a1f27 100%);
 		text-align: center;
 	}
 

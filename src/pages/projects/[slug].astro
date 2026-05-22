@@ -249,46 +249,7 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 		color: var(--ink);
 	}
 
-	/* Inline testimonial */
-	.testimonial-inline {
-		padding: 20px;
-		background: var(--soft);
-		border-radius: var(--radius-sm);
-		border-left: 3px solid var(--accent);
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
-
-	.inline-quote-icon {
-		color: var(--accent);
-		opacity: 0.3;
-	}
-
-	.testimonial-inline blockquote {
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-
-	.testimonial-inline blockquote p {
-		font-size: 0.95rem;
-		line-height: 1.6;
-		font-style: italic;
-		color: var(--ink);
-	}
-
-	.testimonial-inline blockquote cite {
-		font-family: var(--heading-font);
-		font-size: 0.85rem;
-		font-weight: 600;
-		letter-spacing: 0.03em;
-		color: var(--muted);
-		font-style: normal;
-	}
-
-	/* Gallery column — top-aligned with h1 */
+/* Gallery column — top-aligned with h1 */
 	.gallery-col {
 		display: flex;
 		flex-direction: column;
@@ -595,10 +556,7 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 	/* CTA Banner */
 	.cta-banner {
 		padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 48px);
-		background:
-			radial-gradient(circle at 20% 80%, rgba(215, 38, 56, 0.1), transparent 40%),
-			radial-gradient(circle at 80% 20%, rgba(215, 38, 56, 0.06), transparent 40%),
-			linear-gradient(135deg, var(--header) 0%, #1a1f27 100%);
+		background: linear-gradient(135deg, var(--header) 0%, #1a1f27 100%);
 		text-align: center;
 	}
 

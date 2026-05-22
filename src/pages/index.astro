@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import BackpatioUpgrade from "../images/BackpatioUpgrade.JPG";
 import CoolButton from "../components/coolButton.astro";
-import { Quote, ArrowRight, MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles, ChevronRight } from "@lucide/astro";
+import { ArrowRight, MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles, ChevronRight } from "@lucide/astro";
 import { allProjects } from "../data/projects";
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG}', { eager: true });
@@ -83,7 +83,7 @@ const featured = allProjects.slice(0, 2);
 	<section class="featured-section textured-panel">
 		<div class="section-title">
 			<span class="eyebrow">Featured Projects</span>
-			<h2>Real results, real reviews.</h2>
+			<h2>Recent work.</h2>
 			<p>A glimpse at recent transformations from our portfolio.</p>
 		</div>
 		<div class="grid two">
@@ -100,11 +100,6 @@ const featured = allProjects.slice(0, 2);
 						</div>
 					</div>
 					<h3>{project.title}</h3>
-					<div class="mini-testimonial">
-						<Quote size="14" class="mini-quote-icon" />
-						<p>"{project.quote}"</p>
-						<span class="mini-client">— {project.client}</span>
-					</div>
 				</a>
 			))}
 		</div>
@@ -351,9 +346,7 @@ const featured = allProjects.slice(0, 2);
 		}
 
 		.featured-section {
-			background:
-				radial-gradient(circle at 86% 8%, rgba(215, 38, 56, 0.12), transparent 36%),
-				linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+			background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
 		}
 
 		.featured-section::before {
@@ -395,12 +388,8 @@ const featured = allProjects.slice(0, 2);
 			inset: 0;
 			background:
 				linear-gradient(90deg, rgba(17, 19, 24, 0.05) 1px, transparent 1px),
-				linear-gradient(180deg, rgba(17, 19, 24, 0.05) 1px, transparent 1px),
-				radial-gradient(circle at 20% 78%, rgba(215, 38, 56, 0.11), transparent 36%);
-			background-size:
-				20px 20px,
-				20px 20px,
-				auto;
+				linear-gradient(180deg, rgba(17, 19, 24, 0.05) 1px, transparent 1px);
+			background-size: 20px 20px;
 			z-index: 0;
 		}
 
@@ -480,36 +469,7 @@ const featured = allProjects.slice(0, 2);
 			color: #ffffff;
 		}
 
-		.mini-testimonial {
-			padding: 12px;
-			background: var(--soft);
-			border-radius: var(--radius-sm);
-			border-left: 3px solid var(--accent);
-			display: flex;
-			flex-direction: column;
-			gap: 6px;
-		}
-
-		.mini-quote-icon {
-			color: var(--accent);
-			opacity: 0.4;
-		}
-
-		.mini-testimonial p {
-			font-size: 0.85rem;
-			line-height: 1.55;
-			font-style: italic;
-			color: var(--ink);
-		}
-
-		.mini-client {
-			font-family: var(--heading-font);
-			font-size: 0.78rem;
-			font-weight: 600;
-			color: var(--muted);
-		}
-
-		.featured-cta {
+.featured-cta {
 			display: flex;
 			justify-content: center;
 			margin-top: 8px;
