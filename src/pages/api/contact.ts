@@ -69,7 +69,7 @@ const customerHtml = ({ name, service }: { name: string; service: string }) => `
 		<p style="margin: 22px 0 0;">
 			Terry Built LLC<br />
 			<a href="mailto:terrybuiltllc@gmail.com" style="color: #d72638;">terrybuiltllc@gmail.com</a><br />
-			<a href="tel:+12082153259" style="color: #d72638;">208-215-3259</a>
+			<a href="tel:+12087191944" style="color: #d72638;">208-719-1944</a>
 		</p>
 	</div>
 `;
