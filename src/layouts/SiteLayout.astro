@@ -6,8 +6,9 @@ import CoolButton from "../components/coolButton.astro";
 import TerryBuiltLogo from "../images/TerryBuiltWhite.png";
 
 const {
-	title = "Terry Construction",
-	description = "Simple, elegant construction services for residential and light commercial projects.",
+	title = "Terry Built LLC | Licensed Contractor in North Idaho",
+	description = "Terry Built LLC delivers reliable residential and commercial construction across North Idaho — remodels, additions, and finish work done right.",
+	ogImage = "/InsideHomeRenovation.JPG",
 } = Astro.props;
 
 const normalizePath = (path) =>
@@ -16,18 +17,44 @@ const currentPath = Astro.url.pathname;
 const normalizedPath = normalizePath(currentPath);
 const contactPhoneText = "208-719-1944";
 const contactPhoneHref = "tel:+12087191944";
+
+const canonicalUrl = Astro.url.href;
+const ogImageUrl = new URL(ogImage, Astro.url).href;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="description" content={description} />
-		<meta name="generator" content={Astro.generator} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="/TBIcon.png" />
+		<link rel="apple-touch-icon" href="/TBIcon.png" />
+
+		<!-- Primary Meta -->
 		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="Terry Built LLC" />
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href={canonicalUrl} />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:site_name" content="Terry Built LLC" />
+		<meta property="og:locale" content="en_US" />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		<meta name="generator" content={Astro.generator} />
 		<style is:global>
 			@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap");
 
