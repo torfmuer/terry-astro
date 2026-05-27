@@ -1,9 +1,10 @@
 ---
 import { Phone, ArrowRight } from "@lucide/astro"
-const { icon, placement, text, variant = 'dark' } = Astro.props;
+const { icon, placement, text, variant = 'dark', href } = Astro.props;
+const Tag = href ? 'a' : 'button';
 ---
 
-<button class={`phone-btn ${variant === 'light' ? 'phone-btn--light' : ''}`}>
+<Tag href={href} class={`phone-btn ${variant === 'light' ? 'phone-btn--light' : ''}`}>
   <span class="glow"></span>
   <span class="border-glow"></span>
   {placement === 'left' && icon === 'phone' && <Phone size="18" class="btn-icon icon-phone" />}
@@ -11,7 +12,7 @@ const { icon, placement, text, variant = 'dark' } = Astro.props;
   <span class="label">{text}</span>
   {placement === 'right' && icon === 'phone' && <Phone size="18" class="btn-icon icon-phone" />}
   {placement === 'right' && icon === 'arrow' && <ArrowRight size="18" class="btn-icon icon-arrow" />}
-</button>
+</Tag>
 
 <style>
   .phone-btn {
