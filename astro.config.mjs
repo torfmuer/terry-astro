@@ -7,4 +7,7 @@ export default defineConfig({
   site: 'https://terrybuiltllc.com',
   output: 'static',
   adapter: vercel(),
+  security: {
+    checkOrigin: false,
+  },
 });
