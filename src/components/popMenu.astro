@@ -3,32 +3,20 @@ import { Menu, X, Phone } from '@lucide/astro';
 ---
 
 <style>
-    /* Hamburger button */
+    /* Hide the built-in trigger — header-burger in SiteLayout calls burgerTime directly */
     #popBurger {
-        background: #1f2227;
-        color: #ffffff;
-        border: 1px solid #3f4247;
-        display: grid;
-        place-items: center;
-        padding: 8px 12px;
-        border-radius: var(--radius-sm, 6px);
-        cursor: pointer;
-        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    #popBurger:hover {
-        background: #2a1519;
-        border-color: #8b2a35;
-        color: #ffffff;
+        display: none;
     }
 
-    /* Backdrop */
+    /* Backdrop — full-screen blur */
     #popBlur {
         display: none;
         position: fixed;
         inset: 0;
-        z-index: 40;
-        background: #00000080;
-        backdrop-filter: blur(2px);
+        z-index: 101;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
     }
 
     /* Slide-out panel */
@@ -37,14 +25,17 @@ import { Menu, X, Phone } from '@lucide/astro';
         flex-direction: column;
         position: fixed;
         inset: 0 0 0 auto;
-        width: min(88vw, 400px);
+        width: min(88vw, 430px);
         height: 100dvh;
-        background: #0f1115;
+        z-index: 102;
+        background: rgba(10, 12, 16, 0.96);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
         color: #ffffff;
-        padding: 20px 24px 28px;
+        padding: 22px 24px 28px;
         gap: 16px;
-        z-index: 45;
-        border-left: 1px solid #1e2028;
+        border-left: 1px solid rgba(255, 255, 255, 0.10);
+        box-shadow: -12px 0 48px rgba(0, 0, 0, 0.5);
         overflow-y: auto;
         isolation: isolate;
     }
@@ -55,8 +46,8 @@ import { Menu, X, Phone } from '@lucide/astro';
         position: absolute;
         inset: 0;
         background:
-            linear-gradient(90deg, #171a1f 1px, transparent 1px),
-            linear-gradient(180deg, #171a1f 1px, transparent 1px);
+            linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+            linear-gradient(180deg, rgba(255,255,255,0.025) 1px, transparent 1px);
         background-size: 28px 28px;
         pointer-events: none;
         z-index: -1;
@@ -77,19 +68,19 @@ import { Menu, X, Phone } from '@lucide/astro';
     #closeBurger {
         width: 40px;
         height: 40px;
-        border-radius: var(--radius-sm, 6px);
-        border: 1px solid #272a31;
-        background: #1a1d23;
-        color: #cccccc;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.7);
         display: grid;
         place-items: center;
         padding: 0;
         cursor: pointer;
-        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
     #closeBurger:hover {
-        background: #271319;
-        border-color: #9e2f3b;
+        background: rgba(215, 38, 56, 0.18);
+        border-color: rgba(215, 38, 56, 0.7);
         color: #ffffff;
     }
 
@@ -105,28 +96,29 @@ import { Menu, X, Phone } from '@lucide/astro';
         text-decoration: none;
         display: flex;
         align-items: center;
-        padding: 14px 8px;
-        border-bottom: 1px solid #1e2028;
-        transition: border-color 0.2s ease;
+        padding: 13px 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: border-color 0.15s ease, padding-left 0.15s ease;
     }
 
     .menu a:first-child {
-        border-top: 1px solid #1e2028;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .menu a h2 {
         font-family: var(--heading-font, "Barlow Condensed", sans-serif);
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         font-weight: 600;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #bfc0c2;
+        color: rgba(255, 255, 255, 0.62);
         margin: 0;
-        transition: color 0.2s ease;
+        transition: color 0.15s ease;
     }
 
     .menu a:hover {
-        border-bottom-color: #9e2f3b;
+        border-bottom-color: rgba(215, 38, 56, 0.6);
+        padding-left: 12px;
     }
 
     .menu a:hover h2 {
@@ -135,28 +127,28 @@ import { Menu, X, Phone } from '@lucide/astro';
 
     /* Call Us card */
     .callUs {
-        border: 1px solid #6b1e27;
-        border-radius: var(--radius-sm, 6px);
-        padding: 18px;
+        border: 1px solid rgba(215, 38, 56, 0.35);
+        border-radius: 999px;
+        padding: 14px 20px;
         display: flex;
         align-items: center;
         gap: 14px;
         margin-top: auto;
-        background: #1a1117;
+        background: rgba(215, 38, 56, 0.10);
         text-decoration: none;
-        transition: background 0.2s ease, border-color 0.2s ease;
+        transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .callUs:hover {
-        background: #261019;
-        border-color: #a3283a;
+        background: rgba(215, 38, 56, 0.22);
+        border-color: rgba(215, 38, 56, 0.7);
     }
 
     .callUs .cta-icon {
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
-        background: #d72638;
+        background: var(--accent, #d72638);
         display: grid;
         place-items: center;
         color: #ffffff;
@@ -170,17 +162,17 @@ import { Menu, X, Phone } from '@lucide/astro';
     }
 
     .callUs .cta-text span {
-        font-size: 0.7rem;
-        letter-spacing: 0.12em;
+        font-size: 0.68rem;
+        letter-spacing: 0.13em;
         text-transform: uppercase;
-        color: #999999;
+        color: rgba(255, 255, 255, 0.5);
         font-weight: 700;
     }
 
     .callUs .cta-text strong {
         font-family: var(--heading-font, "Barlow Condensed", sans-serif);
-        font-size: 1.25rem;
-        letter-spacing: 0.03em;
+        font-size: 1.2rem;
+        letter-spacing: 0.04em;
         color: #ffffff;
         line-height: 1.1;
     }

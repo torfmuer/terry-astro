@@ -101,39 +101,104 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 				flex-direction: column;
 			}
 
-			.mobile-header {
-				position: sticky;
-				top: 0;
-				z-index: 35;
-				background: var(--header);
-				border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+			/* ── Floating pill header ── */
+			.site-header {
+				position: fixed;
+				top: 16px;
+				left: 50%;
+				transform: translateX(-50%);
+				width: min(1120px, calc(100% - 32px));
+				z-index: 100;
+				border-radius: 999px;
+				background: rgba(10, 12, 16, 0.32);
+				backdrop-filter: blur(20px) saturate(160%);
+				-webkit-backdrop-filter: blur(20px) saturate(160%);
+				border: 1px solid rgba(255, 255, 255, 0.13);
+				box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+				transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+			}
+
+			.site-header:hover,
+			.site-header.scrolled {
+				background: rgba(10, 12, 16, 0.90);
+				border-color: rgba(255, 255, 255, 0.20);
+				box-shadow: 0 8px 40px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 			}
 
 			.header-inner {
-				height: 80px;
-				width: min(1160px, calc(100% - 40px));
-				margin: 0 auto;
-				display: flex;
-				align-items: center;
-				gap: 16px;
-			}
-
-			.mobile-brand {
-				display: flex;
-				align-items: center;
-				margin-right: auto;
-			}
-
-			.mobile-brand img {
-				height: 56px;
-				width: auto;
-			}
-
-			.mobile-header-tools {
+				height: 72px;
+				padding: 0 22px;
 				display: flex;
 				align-items: center;
 				gap: 12px;
+			}
+
+			.header-brand {
+				display: flex;
+				align-items: center;
+				flex-shrink: 0;
+			}
+
+			.header-brand img {
+				height: 42px;
+				width: auto;
+			}
+
+			.header-actions {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				flex-shrink: 0;
 				margin-left: auto;
+			}
+
+			.header-cta {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				padding: 9px 20px;
+				border-radius: 999px;
+				background: var(--accent);
+				color: #ffffff;
+				font-family: var(--heading-font);
+				font-size: 0.82rem;
+				font-weight: 700;
+				letter-spacing: 0.07em;
+				text-transform: uppercase;
+				transition: background 0.15s ease;
+				white-space: nowrap;
+			}
+
+			.header-cta:hover {
+				background: var(--accent-dark);
+			}
+
+			.header-burger {
+				width: 42px;
+				height: 42px;
+				border-radius: 999px;
+				background: rgba(255, 255, 255, 0.07);
+				border: 1px solid rgba(255, 255, 255, 0.16);
+				display: grid;
+				align-content: center;
+				gap: 5px;
+				padding: 0 11px;
+				cursor: pointer;
+				transition: background 0.15s ease, border-color 0.15s ease;
+				flex-shrink: 0;
+			}
+
+			.header-burger:hover {
+				background: rgba(255, 255, 255, 0.14);
+				border-color: rgba(255, 255, 255, 0.30);
+			}
+
+			.header-burger span {
+				display: block;
+				height: 1.5px;
+				width: 100%;
+				background: #ffffff;
+				border-radius: 999px;
 			}
 
 			body.mobile-menu-open {
@@ -303,7 +368,7 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 				flex: 1;
 				width: min(1160px, calc(100% - 40px));
 				margin: 0 auto;
-				padding: 0 0 72px;
+				padding: 88px 0 72px;
 				display: flex;
 				flex-direction: column;
 				gap: 64px;
@@ -319,6 +384,7 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 				min-height: 70dvh;
 				padding: clamp(28px, 5vw, 58px) 0;
 				width: 100vw;
+				margin-top: -88px;
 				margin-left: calc(50% - 50vw);
 				margin-right: calc(50% - 50vw);
 				background-size: cover;
@@ -772,7 +838,7 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 
 				main {
 					width: min(1160px, calc(100% - 30px));
-					padding: 0 0 56px;
+					padding: 88px 0 56px;
 					gap: 54px;
 				}
 
@@ -794,17 +860,25 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 	</head>
 	<body>
 		<div class="page">
-			<header class="mobile-header">
+			<header class="site-header" id="site-header">
 				<div class="header-inner">
-					<a class="mobile-brand" href="/" aria-label="Terry Built home">
+					<a class="header-brand" href="/" aria-label="Terry Built home">
 						<Image src={TerryBuiltLogo} alt="Terry Built" />
 					</a>
-					<div class="mobile-header-tools">
-						<PopMenu />
-						<CoolButton icon="phone" placement="left" text="208-719-1944" href="tel:+12087191944" />
+					<div class="header-actions">
+						<a class="header-cta" href="tel:+12087191944">
+							<Phone size={14} />
+							208-719-1944
+						</a>
+						<button class="header-burger" onclick="window.burgerTime && window.burgerTime(true)" aria-label="Open menu">
+							<span></span>
+							<span></span>
+							<span></span>
+						</button>
 					</div>
 				</div>
 			</header>
+			<PopMenu />
 			<main id={`${title}-container`}>
 				<slot />
 			</main>
@@ -849,5 +923,17 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 				</div>
 			</footer>
 		</div>
+		<script>
+			const siteHeader = document.getElementById('site-header');
+			function syncHeader() {
+				if (window.scrollY > 48) {
+					siteHeader?.classList.add('scrolled');
+				} else {
+					siteHeader?.classList.remove('scrolled');
+				}
+			}
+			window.addEventListener('scroll', syncHeader, { passive: true });
+			syncHeader();
+		</script>
 	</body>
 </html>

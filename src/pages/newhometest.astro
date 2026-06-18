@@ -1,0 +1,926 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { allProjects } from "../data/projects";
+import {
+	ArrowRight, MessageSquare, Ruler, FileCheck,
+	Hammer, ClipboardCheck, Sparkles, Phone, MapPin, Mail,
+	ShieldCheck, Star, Clock
+} from "@lucide/astro";
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG,PNG}', { eager: true });
+const featured = allProjects.slice(0, 3);
+---
+
+<SiteLayout
+	title="Terry Built LLC | New Construction & Remodels | North Idaho"
+	description="Terry Built LLC delivers honest, precision construction across North Idaho — remodels, additions, exterior upgrades, and light commercial. Licensed & insured."
+>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<section class="nh-hero">
+	<div class="nh-hero-img-wrap">
+		<img src="/hero-chapel.jpg" alt="Completed chapel interior by Terry Built" class="nh-hero-img" />
+		<div class="nh-hero-overlay"></div>
+	</div>
+	<div class="nh-hero-content">
+		<span class="nh-eyebrow">North Idaho's Trusted Builder</span>
+		<h1 class="nh-h1">Built right.<br/>Every time.</h1>
+		<p class="nh-lead">From bathroom remodels to commercial build-outs, we manage every detail so your space is delivered with precision, on time, and on budget.</p>
+		<div class="nh-hero-actions">
+			<a class="nh-btn nh-btn-primary" href="/contact">Start a Project</a>
+			<a class="nh-btn nh-btn-ghost" href="/projects">See Our Work</a>
+		</div>
+	</div>
+</section>
+
+<!-- ─── TRUST STRIP ──────────────────────────────── -->
+<div class="nh-trust-strip">
+	<div class="nh-trust-item">
+		<ShieldCheck size="22" class="nh-trust-icon" />
+		<span>Licensed &amp; Insured</span>
+	</div>
+	<div class="nh-trust-divider"></div>
+	<div class="nh-trust-item">
+		<Star size="22" class="nh-trust-icon" />
+		<span>Quality Craftsmanship</span>
+	</div>
+	<div class="nh-trust-divider"></div>
+	<div class="nh-trust-item">
+		<Clock size="22" class="nh-trust-icon" />
+		<span>On Time &amp; On Budget</span>
+	</div>
+	<div class="nh-trust-divider"></div>
+	<div class="nh-trust-item">
+		<MapPin size="22" class="nh-trust-icon" />
+		<span>Serving North Idaho</span>
+	</div>
+</div>
+
+<!-- ─── SERVICES ─────────────────────────────────── -->
+<section class="nh-section nh-services-section">
+	<div class="nh-section-head">
+		<span class="nh-eyebrow-dark">What We Build</span>
+		<h2 class="nh-h2">The upgrade your home deserves.</h2>
+		<p class="nh-sub">Planning, construction, and finish work designed to protect your investment and elevate your space.</p>
+	</div>
+	<div class="nh-services-grid">
+		<div class="nh-service-card">
+			<span class="nh-service-num">01</span>
+			<h3 class="nh-h3">Interior Remodels</h3>
+			<p>Kitchens, baths, and full-home remodels with detail-focused execution and on-budget delivery.</p>
+		</div>
+		<div class="nh-service-card">
+			<span class="nh-service-num">02</span>
+			<h3 class="nh-h3">Exterior Enhancements</h3>
+			<p>Custom decks, covered overhangs, doors, windows, or masonry to elevate your home's exterior.</p>
+		</div>
+		<div class="nh-service-card">
+			<span class="nh-service-num">03</span>
+			<h3 class="nh-h3">Commercial &amp; Tenant Work</h3>
+			<p>Attractive spaces to support your brand — from small tenant improvements to full commercial build-outs.</p>
+		</div>
+		<div class="nh-service-card">
+			<span class="nh-service-num">04</span>
+			<h3 class="nh-h3">Additions &amp; Structures</h3>
+			<p>Seamless home additions, lean-tos, pergolas, yurt finish work, and custom backyard structures.</p>
+		</div>
+	</div>
+	<div class="nh-section-cta">
+		<a class="nh-btn nh-btn-primary" href="/services">View All Services <ArrowRight size="16" /></a>
+	</div>
+</section>
+
+<!-- ─── FEATURED PROJECTS ────────────────────────── -->
+<section class="nh-section nh-projects-section">
+	<div class="nh-section-head">
+		<span class="nh-eyebrow-dark">Our Work</span>
+		<h2 class="nh-h2">Recent transformations.</h2>
+		<p class="nh-sub">A glimpse at what's possible when craft meets care.</p>
+	</div>
+	<div class="nh-projects-grid">
+		{featured.map((project, i) => (
+			<a href={`/projects/${project.slug}`} class={`nh-project-card ${i === 0 ? 'nh-project-card--wide' : ''}`}>
+				<div class="nh-project-img-wrap">
+					<img
+						src={images[project.gallery[project.gallery.length - 1]?.src]?.default?.src ?? ''}
+						alt={project.title}
+						class="nh-project-img"
+						loading="lazy"
+					/>
+				</div>
+				<div class="nh-project-info">
+					<span class="nh-project-tag">{project.tag}</span>
+					<h3 class="nh-project-title">{project.title}</h3>
+					<span class="nh-project-link">View Project <ArrowRight size="14" /></span>
+				</div>
+			</a>
+		))}
+	</div>
+	<div class="nh-section-cta">
+		<a class="nh-btn nh-btn-outline" href="/projects">View All Projects <ArrowRight size="16" /></a>
+	</div>
+</section>
+
+<!-- ─── PROCESS ──────────────────────────────────── -->
+<section class="nh-section nh-process-section">
+	<div class="nh-section-head">
+		<span class="nh-eyebrow-dark">How We Work</span>
+		<h2 class="nh-h2">Six steps. Zero surprises.</h2>
+		<p class="nh-sub">Every project follows the same proven workflow — so you always know what's next.</p>
+	</div>
+	<div class="nh-process-row">
+		<div class="nh-process-step">
+			<div class="nh-process-icon"><MessageSquare size="20" /></div>
+			<div class="nh-process-num">01</div>
+			<div class="nh-process-label">Consultation</div>
+		</div>
+		<div class="nh-process-arrow"><ArrowRight size="16" /></div>
+		<div class="nh-process-step">
+			<div class="nh-process-icon"><Ruler size="20" /></div>
+			<div class="nh-process-num">02</div>
+			<div class="nh-process-label">Design &amp; Budget</div>
+		</div>
+		<div class="nh-process-arrow"><ArrowRight size="16" /></div>
+		<div class="nh-process-step">
+			<div class="nh-process-icon"><FileCheck size="20" /></div>
+			<div class="nh-process-num">03</div>
+			<div class="nh-process-label">Agreements</div>
+		</div>
+		<div class="nh-process-arrow"><ArrowRight size="16" /></div>
+		<div class="nh-process-step">
+			<div class="nh-process-icon"><Hammer size="20" /></div>
+			<div class="nh-process-num">04</div>
+			<div class="nh-process-label">Construction</div>
+		</div>
+		<div class="nh-process-arrow"><ArrowRight size="16" /></div>
+		<div class="nh-process-step">
+			<div class="nh-process-icon"><ClipboardCheck size="20" /></div>
+			<div class="nh-process-num">05</div>
+			<div class="nh-process-label">Inspections</div>
+		</div>
+		<div class="nh-process-arrow"><ArrowRight size="16" /></div>
+		<div class="nh-process-step">
+			<div class="nh-process-icon"><Sparkles size="20" /></div>
+			<div class="nh-process-num">06</div>
+			<div class="nh-process-label">Finishing Touches</div>
+		</div>
+	</div>
+	<div class="nh-section-cta">
+		<a class="nh-btn nh-btn-outline" href="/process">See Full Process <ArrowRight size="16" /></a>
+	</div>
+</section>
+
+<!-- ─── CONTACT ──────────────────────────────────── -->
+<section class="nh-section nh-contact-section" id="contact-us">
+	<div class="nh-contact-inner">
+		<div class="nh-contact-info">
+			<span class="nh-eyebrow-light">Let's Talk</span>
+			<h2 class="nh-h2 nh-light">Start your project today.</h2>
+			<p class="nh-contact-sub">Share the essentials and we'll follow up with clear next steps — usually within one business day.</p>
+			<div class="nh-contact-details">
+				<a href="tel:+12087191944" class="nh-contact-detail">
+					<Phone size="18" />
+					208-719-1944
+				</a>
+				<a href="mailto:terrybuiltllc@gmail.com" class="nh-contact-detail">
+					<Mail size="18" />
+					terrybuiltllc@gmail.com
+				</a>
+				<div class="nh-contact-detail">
+					<MapPin size="18" />
+					North Idaho &amp; surrounding areas
+				</div>
+			</div>
+		</div>
+		<form class="nh-form" action="/api/contact" method="post" data-nh-contact-form>
+			<label class="nh-input nh-input--honey">
+				Company
+				<input type="text" name="company" tabindex="-1" autocomplete="off" />
+			</label>
+			<div class="nh-form-row">
+				<label class="nh-input">
+					Full name
+					<input type="text" name="name" placeholder="Jordan Lee" autocomplete="name" required />
+				</label>
+				<label class="nh-input">
+					Phone number
+					<input type="tel" name="phone" placeholder="(208) 555-0100" autocomplete="tel" />
+				</label>
+			</div>
+			<label class="nh-input">
+				Email address
+				<input type="email" name="email" placeholder="jordan@email.com" autocomplete="email" required />
+			</label>
+			<label class="nh-input">
+				Project type
+				<select name="service" required>
+					<option>Kitchen or bath remodel</option>
+					<option>Home addition</option>
+					<option>Deck or exterior structure</option>
+					<option>Light commercial build</option>
+					<option>Other construction project</option>
+				</select>
+			</label>
+			<label class="nh-input">
+				Project details
+				<textarea name="details" placeholder="Tell us about your goals, timeline, and location." required></textarea>
+			</label>
+			<button class="nh-btn nh-btn-primary nh-btn-full" type="submit">Send Inquiry</button>
+			<p class="nh-form-msg" data-nh-contact-message aria-live="polite"></p>
+		</form>
+	</div>
+</section>
+
+</SiteLayout>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>("[data-nh-contact-form]");
+	const msg = document.querySelector<HTMLElement>("[data-nh-contact-message]");
+
+	form?.addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+		const orig = btn?.textContent ?? "Send Inquiry";
+		if (msg) { msg.textContent = ""; msg.className = "nh-form-msg"; }
+		btn?.setAttribute("disabled", "true");
+		if (btn) btn.textContent = "Sending...";
+		try {
+			const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+			const data = await res.json().catch(() => ({}));
+			if (!res.ok) throw new Error(data.error || "Unable to send. Please try again.");
+			form.reset();
+			if (msg) { msg.textContent = "Inquiry sent! We'll follow up within one business day."; msg.className = "nh-form-msg nh-form-msg--ok"; }
+		} catch (err) {
+			if (msg) { msg.textContent = err instanceof Error ? err.message : "Something went wrong."; msg.className = "nh-form-msg nh-form-msg--err"; }
+		} finally {
+			btn?.removeAttribute("disabled");
+			if (btn) btn.textContent = orig;
+		}
+	});
+</script>
+
+<style>
+	/* ── Design tokens (scoped to this page) ───────── */
+	.nh-hero, .nh-trust-strip, .nh-section, .nh-contact-section {
+		--nc-ink:          #1C2029;
+		--nc-bg:           #FAFAF8;
+		--nc-surface:      #FFFFFF;
+		--nc-soft:         #F2EDE5;
+		--nc-accent:       #C4611A;
+		--nc-accent-dark:  #A34E14;
+		--nc-green:        #3E5E47;
+		--nc-muted:        #6B7480;
+		--nc-border:       #E0D9CF;
+		--nc-light-text:   rgba(255,255,255,0.88);
+		--nc-r: 8px;
+		--nc-r-lg: 14px;
+	}
+
+	/* ── Hero ───────────────────────────────────────── */
+	.nh-hero {
+		position: relative;
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+		margin-right: calc(50% - 50vw);
+		min-height: 72dvh;
+		display: flex;
+		align-items: flex-end;
+		overflow: hidden;
+	}
+
+	.nh-hero-img-wrap {
+		position: absolute;
+		inset: 0;
+	}
+
+	.nh-hero-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 40%;
+		display: block;
+	}
+
+	.nh-hero-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			112deg,
+			rgba(20, 16, 10, 0.90) 0%,
+			rgba(20, 16, 10, 0.60) 55%,
+			rgba(20, 16, 10, 0.30) 100%
+		);
+	}
+
+	.nh-hero-content {
+		position: relative;
+		z-index: 2;
+		width: min(1160px, calc(100% - 40px));
+		margin: 0 auto;
+		padding: clamp(40px, 6vw, 80px) 0;
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		max-width: 680px;
+	}
+
+	.nh-eyebrow {
+		font-family: 'DM Sans', 'Trebuchet MS', sans-serif;
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: #E8A46A;
+	}
+
+	.nh-h1 {
+		font-family: 'DM Serif Display', Georgia, serif;
+		font-size: clamp(3rem, 7vw, 5.2rem);
+		line-height: 1.0;
+		letter-spacing: -0.01em;
+		color: #FFFFFF;
+		margin: 0;
+	}
+
+	.nh-lead {
+		font-family: 'DM Sans', sans-serif;
+		font-size: 1.05rem;
+		line-height: 1.65;
+		color: rgba(255,255,255,0.82);
+		margin: 0;
+		max-width: 500px;
+	}
+
+	.nh-hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 8px;
+	}
+
+	/* ── Buttons ────────────────────────────────────── */
+	.nh-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		font-family: 'DM Sans', sans-serif;
+		font-weight: 600;
+		font-size: 0.88rem;
+		letter-spacing: 0.04em;
+		padding: 13px 22px;
+		border-radius: var(--nc-r);
+		border: 2px solid transparent;
+		text-decoration: none;
+		transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.15s;
+		cursor: pointer;
+	}
+
+	.nh-btn:hover { transform: translateY(-1px); }
+
+	.nh-btn-primary {
+		background: var(--nc-accent);
+		color: #fff;
+		border-color: var(--nc-accent);
+	}
+	.nh-btn-primary:hover {
+		background: var(--nc-accent-dark);
+		border-color: var(--nc-accent-dark);
+	}
+
+	.nh-btn-ghost {
+		background: rgba(255,255,255,0.10);
+		color: #fff;
+		border-color: rgba(255,255,255,0.35);
+	}
+	.nh-btn-ghost:hover {
+		background: rgba(255,255,255,0.18);
+		border-color: rgba(255,255,255,0.55);
+	}
+
+	.nh-btn-outline {
+		background: transparent;
+		color: var(--nc-accent);
+		border-color: var(--nc-accent);
+	}
+	.nh-btn-outline:hover {
+		background: var(--nc-accent);
+		color: #fff;
+	}
+
+	.nh-btn-full { width: 100%; justify-content: center; }
+
+	/* ── Trust strip ────────────────────────────────── */
+	.nh-trust-strip {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0;
+		background: #1C2029;
+		padding: 18px 24px;
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+		margin-right: calc(50% - 50vw);
+	}
+
+	.nh-trust-item {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.84rem;
+		font-weight: 500;
+		color: rgba(255,255,255,0.78);
+		padding: 6px 24px;
+	}
+
+	.nh-trust-icon {
+		color: #E8A46A;
+		flex-shrink: 0;
+	}
+
+	.nh-trust-divider {
+		width: 1px;
+		height: 28px;
+		background: rgba(255,255,255,0.15);
+	}
+
+	/* ── Section base ───────────────────────────────── */
+	.nh-section {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+	}
+
+	.nh-section-head {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.nh-eyebrow-dark {
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--nc-accent);
+	}
+
+	.nh-eyebrow-light {
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: #E8A46A;
+	}
+
+	.nh-h2 {
+		font-family: 'DM Serif Display', Georgia, serif;
+		font-size: clamp(2.0rem, 4vw, 3rem);
+		line-height: 1.08;
+		letter-spacing: -0.01em;
+		color: var(--nc-ink);
+		margin: 0;
+	}
+
+	.nh-h2.nh-light { color: #FFFFFF; }
+
+	.nh-h3 {
+		font-family: 'DM Serif Display', Georgia, serif;
+		font-size: 1.25rem;
+		line-height: 1.2;
+		color: var(--nc-ink);
+		margin: 0 0 6px;
+	}
+
+	.nh-sub {
+		font-family: 'DM Sans', sans-serif;
+		font-size: 1rem;
+		color: var(--nc-muted);
+		margin: 0;
+		max-width: 520px;
+		line-height: 1.6;
+	}
+
+	.nh-section-cta {
+		display: flex;
+		justify-content: flex-start;
+	}
+
+	/* ── Services ───────────────────────────────────── */
+	.nh-services-section {
+		background: var(--nc-soft);
+		padding: clamp(40px, 5vw, 64px);
+		border-radius: var(--nc-r-lg);
+		background-image:
+			linear-gradient(rgba(196, 97, 26, 0.04) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(196, 97, 26, 0.04) 1px, transparent 1px);
+		background-size: 28px 28px;
+	}
+
+	.nh-services-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 16px;
+	}
+
+	.nh-service-card {
+		background: var(--nc-surface);
+		border: 1px solid var(--nc-border);
+		border-radius: var(--nc-r);
+		padding: 28px 24px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+	}
+
+	.nh-service-card:hover {
+		border-color: var(--nc-accent);
+		box-shadow: 0 6px 20px rgba(196, 97, 26, 0.10);
+		transform: translateY(-2px);
+	}
+
+	.nh-service-num {
+		font-family: 'DM Serif Display', Georgia, serif;
+		font-size: 2.4rem;
+		color: var(--nc-accent);
+		opacity: 0.35;
+		line-height: 1;
+		letter-spacing: -0.02em;
+	}
+
+	.nh-service-card p {
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.9rem;
+		color: var(--nc-muted);
+		line-height: 1.6;
+		margin: 0;
+	}
+
+	/* ── Projects ───────────────────────────────────── */
+	.nh-projects-section {
+		padding: 0;
+	}
+
+	.nh-projects-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		grid-template-rows: auto;
+		gap: 16px;
+	}
+
+	.nh-project-card {
+		position: relative;
+		border-radius: var(--nc-r-lg);
+		overflow: hidden;
+		display: block;
+		text-decoration: none;
+		border: 1px solid var(--nc-border);
+		transition: transform 0.22s, box-shadow 0.22s;
+		background: var(--nc-surface);
+	}
+
+	.nh-project-card--wide {
+		grid-column: span 2;
+	}
+
+	.nh-project-card:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+	}
+
+	.nh-project-img-wrap {
+		overflow: hidden;
+		height: 220px;
+	}
+
+	.nh-project-card--wide .nh-project-img-wrap {
+		height: 280px;
+	}
+
+	.nh-project-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform 0.4s ease;
+	}
+
+	.nh-project-card:hover .nh-project-img {
+		transform: scale(1.04);
+	}
+
+	.nh-project-info {
+		padding: 18px 20px 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.nh-project-tag {
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--nc-accent);
+	}
+
+	.nh-project-title {
+		font-family: 'DM Serif Display', Georgia, serif;
+		font-size: 1.15rem;
+		color: var(--nc-ink);
+		margin: 0;
+		line-height: 1.2;
+	}
+
+	.nh-project-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--nc-accent);
+		margin-top: 4px;
+		letter-spacing: 0.03em;
+	}
+
+	/* ── Process ────────────────────────────────────── */
+	.nh-process-section {
+		background: var(--nc-ink);
+		padding: clamp(40px, 5vw, 64px);
+		border-radius: var(--nc-r-lg);
+		gap: 36px;
+	}
+
+	.nh-process-section .nh-section-head .nh-h2 {
+		color: #FFFFFF;
+	}
+
+	.nh-process-section .nh-sub {
+		color: rgba(255,255,255,0.6);
+	}
+
+	.nh-process-section .nh-section-cta {
+		justify-content: flex-start;
+	}
+
+	.nh-process-section .nh-btn-outline {
+		border-color: rgba(255,255,255,0.3);
+		color: rgba(255,255,255,0.85);
+	}
+
+	.nh-process-section .nh-btn-outline:hover {
+		background: rgba(255,255,255,0.10);
+		border-color: rgba(255,255,255,0.5);
+		color: #ffffff;
+	}
+
+	.nh-process-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+
+	.nh-process-step {
+		flex: 1 1 100px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		background: rgba(255,255,255,0.05);
+		border: 1px solid rgba(255,255,255,0.12);
+		border-radius: var(--nc-r);
+		padding: 22px 12px;
+		text-align: center;
+		transition: background 0.2s, border-color 0.2s;
+	}
+
+	.nh-process-step:hover {
+		background: rgba(196, 97, 26, 0.18);
+		border-color: rgba(196, 97, 26, 0.55);
+	}
+
+	.nh-process-icon {
+		color: #E8A46A;
+	}
+
+	.nh-process-num {
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		color: #E8A46A;
+		opacity: 0.7;
+	}
+
+	.nh-process-label {
+		font-family: 'DM Serif Display', Georgia, serif;
+		font-size: 0.95rem;
+		color: #FFFFFF;
+		line-height: 1.25;
+	}
+
+	.nh-process-arrow {
+		color: rgba(255,255,255,0.25);
+		flex-shrink: 0;
+	}
+
+	/* ── Contact ────────────────────────────────────── */
+	.nh-contact-section {
+		background: var(--nc-soft);
+		border: 1px solid var(--nc-border);
+		border-radius: var(--nc-r-lg);
+		overflow: hidden;
+		padding: 0;
+	}
+
+	.nh-contact-inner {
+		display: grid;
+		grid-template-columns: 1fr 1.6fr;
+		align-items: stretch;
+	}
+
+	.nh-contact-info {
+		background: #1C2029;
+		padding: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 40px);
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.nh-contact-sub {
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.95rem;
+		color: rgba(255,255,255,0.6);
+		line-height: 1.65;
+		margin: 0;
+	}
+
+	.nh-contact-details {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		margin-top: 8px;
+	}
+
+	.nh-contact-detail {
+		display: flex;
+		align-items: center;
+		gap: 11px;
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.88rem;
+		color: rgba(255,255,255,0.72);
+		text-decoration: none;
+		transition: color 0.15s;
+		line-height: 1.4;
+	}
+
+	a.nh-contact-detail:hover { color: #ffffff; }
+
+	.nh-contact-detail svg { color: #E8A46A; flex-shrink: 0; }
+
+	.nh-form {
+		padding: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 40px);
+		background: var(--nc-surface);
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.nh-form-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 14px;
+	}
+
+	.nh-input {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.86rem;
+		font-weight: 500;
+		color: var(--nc-ink);
+	}
+
+	.nh-input--honey {
+		position: absolute;
+		left: -9999px;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.nh-input input,
+	.nh-input textarea,
+	.nh-input select {
+		padding: 12px 14px;
+		border-radius: var(--nc-r);
+		border: 1.5px solid var(--nc-border);
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.92rem;
+		background: var(--nc-surface);
+		color: var(--nc-ink);
+		transition: border-color 0.15s, box-shadow 0.15s;
+	}
+
+	.nh-input input:focus-visible,
+	.nh-input textarea:focus-visible,
+	.nh-input select:focus-visible {
+		outline: none;
+		border-color: var(--nc-accent);
+		box-shadow: 0 0 0 3px rgba(196, 97, 26, 0.14);
+	}
+
+	.nh-input textarea { min-height: 130px; resize: vertical; }
+
+	.nh-form-msg {
+		font-family: 'DM Sans', sans-serif;
+		font-size: 0.88rem;
+		font-weight: 500;
+		color: var(--nc-muted);
+		margin: 0;
+	}
+	.nh-form-msg--ok { color: #2a6e3f; }
+	.nh-form-msg--err { color: var(--nc-accent); }
+
+	/* ── Google Fonts ───────────────────────────────── */
+	@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap");
+
+	/* ── Responsive ─────────────────────────────────── */
+	@media (max-width: 900px) {
+		.nh-services-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.nh-projects-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.nh-project-card--wide {
+			grid-column: span 2;
+		}
+
+		.nh-contact-inner {
+			grid-template-columns: 1fr;
+		}
+
+		.nh-trust-strip {
+			gap: 0;
+		}
+
+		.nh-trust-divider {
+			display: none;
+		}
+
+		.nh-trust-item {
+			padding: 8px 16px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.nh-projects-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.nh-project-card--wide {
+			grid-column: span 1;
+		}
+
+		.nh-process-row {
+			flex-direction: column;
+			gap: 0;
+		}
+
+		.nh-process-arrow {
+			transform: rotate(90deg);
+			padding: 4px 0;
+		}
+
+		.nh-process-step {
+			width: 100%;
+			flex-direction: row;
+			text-align: left;
+			gap: 14px;
+			padding: 16px 18px;
+		}
+
+		.nh-form-row {
+			grid-template-columns: 1fr;
+		}
+
+		.nh-hero-content {
+			max-width: none;
+		}
+
+		.nh-services-section,
+		.nh-process-section {
+			padding: 28px 20px;
+		}
+	}
+</style>

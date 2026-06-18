@@ -1,35 +1,68 @@
 ---
 import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import BackpatioUpgrade from "../images/BackpatioUpgrade.JPG";
+import Bradbury9 from "../images/Bradbury9.JPG";
 import CoolButton from "../components/coolButton.astro";
-import { ArrowRight, MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles, ChevronRight } from "@lucide/astro";
+import { ArrowRight, MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles, ChevronRight, ChevronLeft } from "@lucide/astro";
 import { allProjects } from "../data/projects";
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG}', { eager: true });
-const featured = allProjects.slice(0, 2);
+const featured = allProjects.filter(p => p.slug === 'kathleen-holy-space' || p.slug === 'yurt-finish-work');
 ---
 
 <SiteLayout
 	title="Terry Built LLC | Licensed Contractor in North Idaho"
 	description="Terry Built LLC delivers honest, precision construction across North Idaho — remodels, additions, exterior upgrades, and light commercial. Licensed & insured."
 >
-	<section class="hero-banner hero-home">
-		<div class="section-title hero-content">
-			<span class="eyebrow">New Construction & Remodels</span>
-			<h1>Simple, honest construction</h1>
-			<p class="lead">
-				From remodels to new additions, we manage the details so your space is delivered with
-				precision and care.
-			</p>
+	<section class="home-hero">
+		<!-- Left: copy -->
+		<div class="hero-copy">
+			<span class="eyebrow hc-eyebrow">North Idaho's Trusted Contractor</span>
+			<h1 class="hc-h1">Built right.<br/>The first time.</h1>
+			<p class="lead hc-lead">From bathroom remodels to commercial build-outs — we handle every detail so your project is delivered with precision, integrity, and care.</p>
 			<div class="button-row">
 				<a class="btn primary" href="/contact">Start a Project</a>
-				<a class="btn secondary" href="/projects">View Projects</a>
+				<a class="btn hc-secondary" href="/projects">View Our Work</a>
+			</div>
+		</div>
+
+		<!-- Right: coverflow carousel -->
+		<div class="hero-carousel-wrap">
+			<div class="carousel-track" id="carouselTrack">
+				{allProjects.slice(-5).map((project, i) => {
+					const last = project.gallery[project.gallery.length - 1];
+					const imgMeta = images[last.src];
+					return (
+						<a href={`/projects/${project.slug}`} class="carousel-card" data-idx={i}>
+							{imgMeta?.default && (
+								<Image
+									class="carousel-img"
+									src={imgMeta.default}
+									alt={last.alt}
+									loading={i === 0 ? "eager" : "lazy"}
+								/>
+							)}
+							<div class="carousel-overlay">
+								<span class="carousel-card-tag">{project.tag}</span>
+								<h3 class="carousel-card-title">{project.title}</h3>
+							</div>
+						</a>
+					);
+				})}
+			</div>
+			<div class="carousel-controls">
+				<button class="carousel-btn" id="carouselPrev" aria-label="Previous project">
+					<ChevronLeft size={18} />
+				</button>
+				<div class="carousel-dots" id="carouselDots"></div>
+				<button class="carousel-btn" id="carouselNext" aria-label="Next project">
+					<ChevronRight size={18} />
+				</button>
 			</div>
 		</div>
 	</section>
 
-	<div class="twoColumn grid-bg">
+	<div class="twoColumn">
 			<div class="column">
 				<div class="section-title">
 					<span class="eyebrow">Services</span>
@@ -65,7 +98,7 @@ const featured = allProjects.slice(0, 2);
 						<span>04</span>
 						<div>
 							<h3>Additions & Backyard Structures</h3>
-							<p>Seamless home additions, elegant pergolas, or even custom chicken coops.</p>
+							<p>Seamless home additions, elegant pergolas, or even custom outbuildings.</p>
 						</div>
 					</div>
 					<div class="list-item">
@@ -76,7 +109,7 @@ const featured = allProjects.slice(0, 2);
 				</div>
 			</div>
 			<div class="column">
-				<Image src={BackpatioUpgrade} alt="An upgraded Backyard patio by Terry Built" />
+				<Image src={Bradbury9} alt="Completed lean-to with cedar decking by Terry Built" />
 			</div>
 		</div>
 
@@ -95,7 +128,7 @@ const featured = allProjects.slice(0, 2);
 							<span class="ba-tag ba-before-tag">Before</span>
 						</div>
 						<div class="ba-mini">
-							<Image class="project-photo" src={images[project.gallery[1]?.src]?.default} alt={`${project.title} after`} loading="lazy" />
+							<Image class="project-photo" src={images[project.gallery[project.gallery.length - 1]?.src]?.default} alt={`${project.title} after`} loading="lazy" />
 							<span class="ba-tag ba-after-tag">After</span>
 						</div>
 					</div>
@@ -259,6 +292,113 @@ const featured = allProjects.slice(0, 2);
 	});
 </script>
 
+	<script>
+		// ─── Coverflow carousel ───
+		const track = document.getElementById('carouselTrack') as HTMLElement | null;
+		const dotsContainer = document.getElementById('carouselDots') as HTMLElement | null;
+		const prevBtn = document.getElementById('carouselPrev') as HTMLButtonElement | null;
+		const nextBtn = document.getElementById('carouselNext') as HTMLButtonElement | null;
+
+		if (track && dotsContainer && prevBtn && nextBtn) {
+			const cards = Array.from(track.querySelectorAll<HTMLElement>('.carousel-card'));
+			const total = cards.length;
+			let activeIdx = 0;
+
+			// Build dots
+			cards.forEach((_, i) => {
+				const dot = document.createElement('button');
+				dot.className = 'carousel-dot' + (i === 0 ? ' is-active' : '');
+				dot.setAttribute('aria-label', `Project ${i + 1}`);
+				dot.addEventListener('click', () => goTo(i));
+				dotsContainer.appendChild(dot);
+			});
+
+			const dots = Array.from(dotsContainer.querySelectorAll<HTMLElement>('.carousel-dot'));
+
+			function update() {
+				const containerW = track!.offsetWidth;
+				const cardW = containerW * 0.62;
+
+				cards.forEach((card, i) => {
+					const offset = i - activeIdx;
+					const abs = Math.abs(offset);
+
+					const tx = offset * cardW * 0.76;
+					const scale = Math.max(0.52, 1 - abs * 0.15);
+					const opacity = Math.max(0, 1 - abs * 0.32);
+					const blur = abs > 1 ? `blur(${(abs - 1) * 2}px)` : 'none';
+
+					card.style.transform = `translateX(calc(-50% + ${tx}px)) translateY(-50%) scale(${scale})`;
+					card.style.opacity = String(opacity);
+					card.style.zIndex = String(20 - abs * 2);
+					card.style.filter = blur;
+					card.style.pointerEvents = offset === 0 ? 'auto' : 'none';
+				});
+
+				dots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIdx));
+
+				// Disable buttons at boundaries
+				prevBtn!.disabled = activeIdx === 0;
+				nextBtn!.disabled = activeIdx === total - 1;
+			}
+
+			function goTo(idx: number) {
+				// Clamp — no looping
+				activeIdx = Math.max(0, Math.min(total - 1, idx));
+				update();
+			}
+
+			prevBtn.addEventListener('click', () => goTo(activeIdx - 1));
+			nextBtn.addEventListener('click', () => goTo(activeIdx + 1));
+
+			// Click a non-active card to navigate to it
+			cards.forEach((card, i) => {
+				card.addEventListener('click', (e) => {
+					if (i !== activeIdx) {
+						e.preventDefault();
+						goTo(i);
+					}
+				});
+			});
+
+			// Touch swipe
+			let pointerStartX = 0;
+			let isDragging = false;
+
+			track.addEventListener('touchstart', (e) => {
+				pointerStartX = e.touches[0].clientX;
+			}, { passive: true });
+
+			track.addEventListener('touchend', (e) => {
+				const diff = pointerStartX - e.changedTouches[0].clientX;
+				if (Math.abs(diff) > 40) goTo(diff > 0 ? activeIdx + 1 : activeIdx - 1);
+			}, { passive: true });
+
+			// Mouse drag swipe
+			track.addEventListener('mousedown', (e) => {
+				pointerStartX = e.clientX;
+				isDragging = true;
+				track!.style.cursor = 'grabbing';
+			});
+
+			window.addEventListener('mouseup', (e) => {
+				if (!isDragging) return;
+				isDragging = false;
+				track!.style.cursor = '';
+				const diff = pointerStartX - e.clientX;
+				if (Math.abs(diff) > 40) goTo(diff > 0 ? activeIdx + 1 : activeIdx - 1);
+			});
+
+			// Keyboard
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'ArrowLeft') goTo(activeIdx - 1);
+				if (e.key === 'ArrowRight') goTo(activeIdx + 1);
+			});
+
+			update();
+		}
+	</script>
+
 	<style>
 		.twoColumn {
 			display: grid;
@@ -293,27 +433,204 @@ const featured = allProjects.slice(0, 2);
 			margin-bottom: 10px;
 		}
 
-		.grid-bg {
-			position: relative;
-			background: linear-gradient(145deg,rgba(255,255,255,0.98),rgba(246,247,249,0.96)),var(--paper);
-		}
-		.grid-bg::before {
-			content: "";
-			position: absolute;
-			inset: 2px;
-			background: linear-gradient(90deg,rgba(30,37,44,0.06) 1px,transparent 1px),linear-gradient(180deg,rgba(30,37,44,0.06) 1px,transparent 1px);
-			background-size: 26px 26px;
-			opacity: 0.55;
-			z-index: 0;
-			pointer-events: none;
-		}
 	</style>
 
 	<style>
-		.hero-home {
+		/* ─── Home Hero ─── */
+		.home-hero {
+			width: 100vw;
+			margin-top: -88px;
+			margin-left: calc(50% - 50vw);
+			margin-right: calc(50% - 50vw);
+			min-height: 100dvh;
 			background:
-				linear-gradient(105deg, rgba(22, 28, 34, 0.82) 10%, rgba(22, 28, 34, 0.5) 70%),
-				url("/InsideHomeRenovation.JPG") center / cover no-repeat;
+				radial-gradient(ellipse at 72% 52%, rgba(215, 38, 56, 0.08) 0%, transparent 55%),
+				var(--header);
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			align-items: center;
+			gap: 0;
+			padding: 120px clamp(28px, 6vw, 96px) 72px;
+			overflow: hidden;
+		}
+
+		.hero-copy {
+			display: flex;
+			flex-direction: column;
+			gap: 22px;
+			padding-right: 48px;
+			max-width: 520px;
+		}
+
+		.hc-eyebrow {
+			color: #ff7884 !important;
+		}
+
+		.hc-h1 {
+			color: #ffffff;
+			font-size: clamp(2.6rem, 5vw, 4rem);
+			line-height: 1.0;
+		}
+
+		.hc-lead {
+			color: rgba(255, 255, 255, 0.60) !important;
+			font-size: 1.05rem;
+			line-height: 1.65;
+		}
+
+		.btn.hc-secondary {
+			background: rgba(255, 255, 255, 0.07);
+			border-color: rgba(255, 255, 255, 0.22);
+			color: #ffffff;
+		}
+
+		.btn.hc-secondary:hover {
+			background: rgba(255, 255, 255, 0.13);
+			border-color: rgba(255, 255, 255, 0.38);
+		}
+
+		/* ─── Coverflow Carousel ─── */
+		.hero-carousel-wrap {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 28px;
+		}
+
+		.carousel-track {
+			position: relative;
+			width: 100%;
+			height: 540px;
+			cursor: grab;
+		}
+
+		.carousel-card {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 62%;
+			aspect-ratio: 4 / 5;
+			border-radius: 16px;
+			overflow: hidden;
+			text-decoration: none;
+			will-change: transform, opacity, filter;
+			transition:
+				transform 0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+				opacity 0.52s ease,
+				filter 0.52s ease;
+		}
+
+		.carousel-img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.carousel-overlay {
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			padding: 36px 18px 20px;
+			background: linear-gradient(to top, rgba(0, 0, 0, 0.74) 0%, transparent 100%);
+			display: flex;
+			flex-direction: column;
+			gap: 5px;
+		}
+
+		.carousel-card-tag {
+			font-family: var(--heading-font);
+			font-size: 0.65rem;
+			font-weight: 700;
+			letter-spacing: 0.13em;
+			text-transform: uppercase;
+			color: #ff7884;
+		}
+
+		.carousel-card-title {
+			font-size: 1rem;
+			color: #ffffff;
+			margin: 0;
+			line-height: 1.25;
+		}
+
+		.carousel-controls {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+		}
+
+		.carousel-btn {
+			width: 38px;
+			height: 38px;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.08);
+			border: 1px solid rgba(255, 255, 255, 0.16);
+			color: #ffffff;
+			display: grid;
+			place-items: center;
+			cursor: pointer;
+			flex-shrink: 0;
+			transition: background 0.15s ease, border-color 0.15s ease;
+		}
+
+		.carousel-btn:hover:not(:disabled) {
+			background: rgba(255, 255, 255, 0.18);
+			border-color: rgba(255, 255, 255, 0.32);
+		}
+
+		.carousel-btn:disabled {
+			opacity: 0.25;
+			cursor: default;
+		}
+
+		.carousel-dots {
+			display: flex;
+			gap: 5px;
+			align-items: center;
+		}
+
+		/* :global() so dynamically-created elements receive these styles */
+		:global(.carousel-dot) {
+			height: 3px;
+			width: 22px;
+			border-radius: 2px;
+			background: rgba(255, 255, 255, 0.20);
+			border: none;
+			padding: 0;
+			cursor: pointer;
+			display: block;
+			transition: background 0.22s ease, width 0.22s ease, box-shadow 0.22s ease;
+		}
+
+		:global(.carousel-dot:hover:not(.is-active)) {
+			background: rgba(255, 255, 255, 0.42);
+		}
+
+		:global(.carousel-dot.is-active) {
+			background: #d72638;
+			width: 38px;
+			box-shadow: 0 0 10px rgba(215, 38, 56, 0.6), 0 0 4px rgba(215, 38, 56, 0.9);
+		}
+
+		@media (max-width: 860px) {
+			.home-hero {
+				grid-template-columns: 1fr;
+				min-height: unset;
+				padding: 120px 24px 56px;
+				gap: 48px;
+			}
+
+			.hero-copy {
+				padding-right: 0;
+				max-width: none;
+			}
+
+			.carousel-track {
+				height: 420px;
+			}
 		}
 
 		.textured-panel {
@@ -478,60 +795,72 @@ const featured = allProjects.slice(0, 2);
 			margin-top: 8px;
 		}
 
-		/* Process section – white background */
+		/* Process section – dark panel */
 		.process-section-home {
-			background: #ffffff;
+			background: var(--header);
+			border-radius: var(--radius-md);
+			padding: clamp(32px, 4vw, 52px) clamp(24px, 4vw, 44px);
 			display: flex;
 			flex-direction: column;
 			gap: 32px;
 		}
 
-		/* Flow grid: 3 steps + 2 arrows per row */
+		.process-section-home .eyebrow {
+			color: #ff7884;
+		}
+
+		.process-section-home h2 {
+			color: #ffffff;
+		}
+
+		.process-section-home > .section-title p {
+			color: rgba(255, 255, 255, 0.6);
+		}
+
+		/* Flow grid: all 6 in one row */
 		.process-flow {
 			display: grid;
-			grid-template-columns: 1fr auto 1fr auto 1fr;
-			gap: 16px;
+			grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+			gap: 10px;
 			align-items: center;
 			width: 100%;
 		}
 
 		/* Step card */
 		.process-step {
-			padding: 28px 20px;
-			border: 1px solid var(--border);
+			padding: 22px 14px;
+			border: 1px solid rgba(255, 255, 255, 0.12);
 			border-radius: var(--radius-md);
 			text-align: center;
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			gap: 10px;
-			transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 		}
 
 		.process-step:hover {
 			border-color: var(--accent);
-			box-shadow: 0 4px 16px rgba(215, 38, 56, 0.1);
+			box-shadow: 0 4px 20px rgba(215, 38, 56, 0.18);
 			transform: translateY(-2px);
 		}
 
 		.step-light {
-			background: #ffffff;
+			background: rgba(255, 255, 255, 0.04);
 		}
 
 		.step-soft {
-			background: #f6f7f9;
+			background: rgba(255, 255, 255, 0.07);
 		}
 
 		/* Icon circle */
 		.step-icon-wrap {
-			width: 48px;
-			height: 48px;
+			width: 44px;
+			height: 44px;
 			border-radius: 50%;
 			border: 2px solid var(--accent);
 			display: grid;
 			place-items: center;
 			color: var(--accent);
-			transition: background 0.25s ease, color 0.25s ease;
 		}
 
 		.process-step:hover .step-icon-wrap {
@@ -548,21 +877,22 @@ const featured = allProjects.slice(0, 2);
 		}
 
 		.process-step h3 {
-			font-size: 1rem;
+			font-size: 0.9rem;
 			line-height: 1.3;
+			color: #ffffff;
 		}
 
 		/* Arrows between steps */
 		.step-arrow {
 			color: var(--accent);
-			opacity: 0.4;
+			opacity: 0.45;
 			display: grid;
 			place-items: center;
 		}
 
-		/* Arrow break forces second row */
+		/* Show the arrow between step 3 and 4 (was hidden for row-break) */
 		.arrow-break {
-			display: none;
+			display: grid;
 		}
 
 		/* Process CTA */
@@ -572,20 +902,15 @@ const featured = allProjects.slice(0, 2);
 			margin-top: 8px;
 		}
 
-		/* Responsive: stack to 2 columns then 1 */
-		@media (max-width: 800px) {
+		/* Responsive */
+		@media (max-width: 900px) {
 			.process-flow {
-				grid-template-columns: 1fr auto 1fr;
-				gap: 14px;
+				grid-template-columns: 1fr auto 1fr auto 1fr;
+				gap: 10px;
 			}
 
-			/* Hide the arrows that connected across the old 3-col row boundaries */
-			.arrow-break {
-				display: none;
-			}
-
-			/* Let every 2nd arrow (the row-end ones) wrap naturally */
-			.step-arrow:nth-of-type(3n) {
+			/* Hide every other arrow so the 2-row wrapping works cleanly */
+			.step-arrow:nth-child(4n) {
 				display: none;
 			}
 		}
@@ -601,12 +926,12 @@ const featured = allProjects.slice(0, 2);
 				padding: 4px 0;
 			}
 
-			.step-arrow:nth-of-type(3n) {
+			.step-arrow:nth-child(4n) {
 				display: grid;
 			}
 
 			.process-step {
-				padding: 22px 18px;
+				padding: 18px 14px;
 			}
 
 			.project-photo {

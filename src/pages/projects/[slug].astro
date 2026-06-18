@@ -19,15 +19,6 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 
 <SiteLayout title={`${project.title} | Terry Built LLC`} description={project.description}>
 
-	<!-- Breadcrumb -->
-	<nav class="breadcrumb" aria-label="Breadcrumb">
-		<a href="/">Home</a>
-		<ChevronRight size="14" class="breadcrumb-sep" />
-		<a href="/projects">Projects</a>
-		<ChevronRight size="14" class="breadcrumb-sep" />
-		<span class="breadcrumb-current">{project.title}</span>
-	</nav>
-
 	<!-- Two-column: Info + Gallery -->
 	<section class="project-top">
 		<div class="project-info">
@@ -155,37 +146,6 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 		z-index: 1;
 	}
 
-	/* Breadcrumb */
-	.breadcrumb {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		margin-top: -32px;
-		font-family: var(--heading-font);
-		font-size: 0.82rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-	}
-
-	.breadcrumb a {
-		color: var(--muted);
-		text-decoration: none;
-		transition: color 0.15s ease;
-	}
-
-	.breadcrumb a:hover {
-		color: var(--accent);
-	}
-
-	.breadcrumb-sep {
-		color: var(--border);
-		flex-shrink: 0;
-	}
-
-	.breadcrumb-current {
-		color: var(--ink);
-	}
-
 	/* Back link */
 	.back-link {
 		display: inline-flex;
@@ -211,6 +171,7 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 		grid-template-columns: 2fr 3fr;
 		gap: 32px;
 		align-items: start;
+		padding-top: 32px;
 	}
 
 	.project-info {

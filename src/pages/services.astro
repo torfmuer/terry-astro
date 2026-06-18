@@ -2,10 +2,10 @@
 import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CoolButton from "../components/coolButton.astro";
-import InsideHomeRenovation from "../images/InsideHomeRenovation.JPG";
-import Overhang1 from "../images/Overhang1.JPG";
-import Classroom3 from "../images/Classroom3.JPG";
-import ChickenCoop14 from "../images/ChickenCoop14.JPG";
+import Sunburst10 from "../images/Sunburst10.JPG";
+import Bradbury9 from "../images/Bradbury9.JPG";
+import Wallace11 from "../images/Wallace11.JPG";
+import Yurt12 from "../images/Yurt12.png";
 ---
 
 <SiteLayout title="Construction Services | Terry Built LLC" description="Interior remodels, exterior enhancements, commercial build-outs, and custom additions across North Idaho. Licensed contractor — no shortcuts, no surprises.">
@@ -53,14 +53,14 @@ import ChickenCoop14 from "../images/ChickenCoop14.JPG";
 			</div>
 		</div>
 		<div class="service-image">
-			<Image src={InsideHomeRenovation} alt="Interior remodel in progress" loading="lazy" />
+			<Image src={Sunburst10} alt="Completed bathroom remodel with travertine surround and antique vanity" loading="lazy" />
 		</div>
 	</section>
 
 	<!-- Service 2: Exterior Enhancements -->
 	<section class="service-block textured-panel service-panel--diagonal">
 		<div class="service-image">
-			<Image src={Overhang1} alt="Custom covered patio overhang" loading="lazy" />
+			<Image src={Bradbury9} alt="Completed lean-to with adventure van parked inside" loading="lazy" />
 		</div>
 		<div class="service-content">
 			<div class="section-title">
@@ -115,14 +115,14 @@ import ChickenCoop14 from "../images/ChickenCoop14.JPG";
 			</div>
 		</div>
 		<div class="service-image">
-			<Image src={Classroom3} alt="Completed science lab build-out" loading="lazy" />
+			<Image src={Wallace11} alt="Completed commercial school common area lounge" loading="lazy" />
 		</div>
 	</section>
 
 	<!-- Service 4: Additions & Structures -->
 	<section class="service-block textured-panel service-panel--diagonal">
 		<div class="service-image">
-			<Image src={ChickenCoop14} alt="Custom chicken coop structure" loading="lazy" />
+			<Image src={Yurt12} alt="Completed yurt interior with concrete countertops and wood ceiling" loading="lazy" />
 		</div>
 		<div class="service-content">
 			<div class="section-title">
@@ -143,7 +143,7 @@ import ChickenCoop14 from "../images/ChickenCoop14.JPG";
 				</div>
 				<div class="detail-card">
 					<h3>Custom Structures</h3>
-					<p>High-end backyard builds, including custom chicken coops and outbuildings.</p>
+					<p>High-end backyard builds, from lean-tos and pergolas to custom outbuildings.</p>
 				</div>
 			</div>
 			<div class="button-row">
@@ -171,7 +171,8 @@ import ChickenCoop14 from "../images/ChickenCoop14.JPG";
 	.services-hero {
 		background:
 			linear-gradient(105deg, rgba(22, 28, 34, 0.85) 10%, rgba(22, 28, 34, 0.5) 70%),
-			url("/Overhang1.JPG") center / cover no-repeat;
+			url("/hero-leanto.jpg") center / cover no-repeat;
+		min-height: 44dvh;
 	}
 
 	/* Shared textured panel setup */
