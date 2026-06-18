@@ -75,7 +75,7 @@ export const allProjects = [
 			{ src: "/src/images/Yurt7.JPG", alt: "Avondale cabinetry being installed", label: "Cabinets" },
 			{ src: "/src/images/Yurt8.JPG", alt: "Poured-in-place concrete countertop being formed", label: "Countertop Pour" },
 			{ src: "/src/images/Yurt11.JPG", alt: "Yurt shower tile installation with Schluter waterproofing", label: "Bath Tile" },
-			{ src: "/src/images/Yurt12.png", alt: "Completed yurt kitchen with concrete countertops and wood ceiling", label: "Kitchen Complete" },
+			{ src: "/src/images/Yurt12.jpg", alt: "Completed yurt kitchen with concrete countertops and wood ceiling", label: "Kitchen Complete" },
 		],
 	},
 	{
