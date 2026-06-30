@@ -7,7 +7,6 @@ import { ArrowRight, MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sp
 import { allProjects } from "../data/projects";
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG}', { eager: true });
-const featured = allProjects.filter(p => p.slug === 'kathleen-holy-space' || p.slug === 'yurt-finish-work');
 ---
 
 <SiteLayout
@@ -33,7 +32,7 @@ const featured = allProjects.filter(p => p.slug === 'kathleen-holy-space' || p.s
 					const last = project.gallery[project.gallery.length - 1];
 					const imgMeta = images[last.src];
 					return (
-						<a href={`/projects/${project.slug}`} class="carousel-card" data-idx={i}>
+						<a href={`/projects/${project.slug}`} class="carousel-card" data-idx={i} draggable={false}>
 							{imgMeta?.default && (
 								<Image
 									class="carousel-img"
@@ -112,36 +111,6 @@ const featured = allProjects.filter(p => p.slug === 'kathleen-holy-space' || p.s
 				<Image src={Bradbury9} alt="Completed lean-to with cedar decking by Terry Built" />
 			</div>
 		</div>
-
-	<section class="featured-section textured-panel">
-		<div class="section-title">
-			<span class="eyebrow">Featured Projects</span>
-			<h2>Recent work.</h2>
-			<p>A glimpse at recent transformations from our portfolio.</p>
-		</div>
-		<div class="grid two">
-			{featured.map((project) => (
-				<a href={`/projects/${project.slug}`} class="card project-card-link">
-					<div class="before-after-mini">
-						<div class="ba-mini">
-							<Image class="project-photo" src={images[project.gallery[0]?.src]?.default} alt={`${project.title} before`} loading="lazy" />
-							<span class="ba-tag ba-before-tag">Before</span>
-						</div>
-						<div class="ba-mini">
-							<Image class="project-photo" src={images[project.gallery[project.gallery.length - 1]?.src]?.default} alt={`${project.title} after`} loading="lazy" />
-							<span class="ba-tag ba-after-tag">After</span>
-						</div>
-					</div>
-					<h3>{project.title}</h3>
-				</a>
-			))}
-		</div>
-		<div class="featured-cta">
-			<a href="/projects">
-				<CoolButton icon="arrow" placement="right" text="View All Projects" variant="light" />
-			</a>
-		</div>
-	</section>
 
 	<section class="process-section-home">
 		<div class="section-title">
@@ -351,33 +320,46 @@ const featured = allProjects.filter(p => p.slug === 'kathleen-holy-space' || p.s
 			prevBtn.addEventListener('click', () => goTo(activeIdx - 1));
 			nextBtn.addEventListener('click', () => goTo(activeIdx + 1));
 
-			// Click a non-active card to navigate to it
+			let pointerStartX = 0;
+			let isDragging = false;
+			let hasMoved = false;
+
+			// Click a card: non-active cards step to that card; suppress the
+			// link navigation if the press was actually a drag/swipe.
 			cards.forEach((card, i) => {
 				card.addEventListener('click', (e) => {
+					if (hasMoved) {
+						e.preventDefault();
+						return;
+					}
 					if (i !== activeIdx) {
 						e.preventDefault();
 						goTo(i);
 					}
 				});
+				// Stop the browser's native image/link drag from hijacking the swipe
+				card.addEventListener('dragstart', (e) => e.preventDefault());
 			});
 
 			// Touch swipe
-			let pointerStartX = 0;
-			let isDragging = false;
-
 			track.addEventListener('touchstart', (e) => {
 				pointerStartX = e.touches[0].clientX;
+				hasMoved = false;
 			}, { passive: true });
 
 			track.addEventListener('touchend', (e) => {
 				const diff = pointerStartX - e.changedTouches[0].clientX;
-				if (Math.abs(diff) > 40) goTo(diff > 0 ? activeIdx + 1 : activeIdx - 1);
+				if (Math.abs(diff) > 40) {
+					hasMoved = true;
+					goTo(diff > 0 ? activeIdx + 1 : activeIdx - 1);
+				}
 			}, { passive: true });
 
 			// Mouse drag swipe
 			track.addEventListener('mousedown', (e) => {
 				pointerStartX = e.clientX;
 				isDragging = true;
+				hasMoved = false;
 				track!.style.cursor = 'grabbing';
 			});
 
@@ -386,7 +368,10 @@ const featured = allProjects.filter(p => p.slug === 'kathleen-holy-space' || p.s
 				isDragging = false;
 				track!.style.cursor = '';
 				const diff = pointerStartX - e.clientX;
-				if (Math.abs(diff) > 40) goTo(diff > 0 ? activeIdx + 1 : activeIdx - 1);
+				if (Math.abs(diff) > 40) {
+					hasMoved = true;
+					goTo(diff > 0 ? activeIdx + 1 : activeIdx - 1);
+				}
 			});
 
 			// Keyboard
@@ -560,6 +545,7 @@ const featured = allProjects.filter(p => p.slug === 'kathleen-holy-space' || p.s
 			display: flex;
 			align-items: center;
 			gap: 14px;
+			margin-top: 50px;
 		}
 
 		.carousel-btn {

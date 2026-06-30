@@ -21,7 +21,7 @@ export const allProjects = [
 	},
 	{
 		slug: "kathleen-holy-space",
-		title: "Storage Space to Holy Space",
+		title: "Holy Family Catholic School Adoration Chapel",
 		tag: "Commercial",
 		description: "An unused storage room converted into a finished chapel space, complete with custom trim work, tile, and a coffered ceiling.",
 		scope: "Level 5 drywall finish, spray texture, wainscoting, chair molding, crown molding, marble-look wall tile, coffered ceiling panels, recessed lighting, LVT flooring, custom oak bench staining",
@@ -80,7 +80,7 @@ export const allProjects = [
 	},
 	{
 		slug: "catholic-school-remodel",
-		title: "Catholic High School Remodel",
+		title: "Coeur Du Christ Academy Remodel",
 		tag: "Commercial",
 		description: "A commercial remodel converting an existing space into a functioning Catholic high school with classrooms, a science lab, and supporting systems.",
 		scope: "Commercial framing, 7 new classrooms, fire sprinkler system, gas turrets at science tables, laboratory fume hood, full cloud security system, drywall, electrical, plumbing, roofing",
