@@ -325,14 +325,14 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 	/* Thumbnails */
 	.gallery-thumbs {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: center;
 		gap: 4px;
 		padding: 10px;
 	}
 
 	.thumb {
-		flex: 1 1 0;
-		max-width: 80px;
+		flex: 0 0 64px;
 		border: 2px solid transparent;
 		border-radius: var(--radius-sm);
 		overflow: hidden;
