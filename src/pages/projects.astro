@@ -4,6 +4,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import CoolButton from "../components/coolButton.astro";
 import { ArrowRight } from "@lucide/astro";
 import { allProjects } from "../data/projects";
+import { WIDTHS, maxWidth } from "../lib/projectImages";
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG}', { eager: true });
 
@@ -45,6 +46,9 @@ const projects = allProjects.map((p) => ({
 									src={images[project.coverSrc].default}
 									alt={project.coverAlt}
 									class="card-img"
+									widths={WIDTHS.card}
+									width={maxWidth(WIDTHS.card)}
+									sizes="(max-width: 780px) calc(100vw - 30px), (max-width: 1200px) calc((100vw - 68px) / 2), 566px"
 									loading="lazy"
 								/>
 							)}

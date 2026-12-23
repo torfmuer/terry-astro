@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { WIDTHS, maxWidth, HALF_WIDTH_SIZES } from "../lib/projectImages";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { MessageSquare, Ruler, FileCheck, Hammer, ClipboardCheck, Sparkles } from "@lucide/astro";
 import Kathleen1 from "../images/Kathleen1.JPG";
@@ -36,7 +37,7 @@ import Kathleen8 from "../images/Kathleen8.JPG";
 						</p>
 					</div>
 					<div class="step-image">
-						<Image src={Kathleen1} alt="Room masked and prepped before work begins" loading="lazy" />
+						<Image src={Kathleen1} widths={WIDTHS.card} width={maxWidth(WIDTHS.card)} sizes={HALF_WIDTH_SIZES} alt="Room masked and prepped before work begins" loading="lazy" />
 					</div>
 				</div>
 			</div>
@@ -84,7 +85,7 @@ import Kathleen8 from "../images/Kathleen8.JPG";
 						</p>
 					</div>
 					<div class="step-image">
-						<Image src={Bradbury4} alt="Worker installing roof during active construction" loading="lazy" />
+						<Image src={Bradbury4} widths={WIDTHS.card} width={maxWidth(WIDTHS.card)} sizes={HALF_WIDTH_SIZES} alt="Worker installing roof during active construction" loading="lazy" />
 					</div>
 				</div>
 			</div>
@@ -117,7 +118,7 @@ import Kathleen8 from "../images/Kathleen8.JPG";
 						</p>
 					</div>
 					<div class="step-image">
-						<Image src={Kathleen8} alt="Completed holy space chapel with altar and finishing details" loading="lazy" />
+						<Image src={Kathleen8} widths={WIDTHS.card} width={maxWidth(WIDTHS.card)} sizes={HALF_WIDTH_SIZES} alt="Completed holy space chapel with altar and finishing details" loading="lazy" />
 					</div>
 				</div>
 			</div>

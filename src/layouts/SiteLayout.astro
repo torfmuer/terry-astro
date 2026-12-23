@@ -99,6 +99,9 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 				min-height: 100vh;
 				display: flex;
 				flex-direction: column;
+				/* Full-bleed sections use 100vw, which includes the desktop scrollbar.
+				   Clip that sliver instead of showing a sideways scrollbar. */
+				overflow-x: clip;
 			}
 
 			/* ── Floating pill header ── */
@@ -199,6 +202,54 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 				width: 100%;
 				background: #ffffff;
 				border-radius: 999px;
+			}
+
+			/* Phones: logo + call button + menu didn't fit, which pushed the menu
+			   button off the right edge on most iPhones. */
+			@media (max-width: 520px) {
+				.site-header {
+					top: 12px;
+					width: calc(100% - 24px);
+				}
+
+				.header-inner {
+					height: 64px;
+					padding: 0 10px 0 16px;
+					gap: 8px;
+				}
+
+				.header-brand img {
+					height: 34px;
+				}
+
+				.header-actions {
+					gap: 8px;
+				}
+
+				.header-cta {
+					padding: 9px 13px;
+					gap: 5px;
+					font-size: 0.78rem;
+				}
+
+				.header-burger {
+					width: 40px;
+					height: 40px;
+					padding: 0 10px;
+				}
+			}
+
+			@media (max-width: 359px) {
+				.header-cta {
+					width: 40px;
+					height: 40px;
+					padding: 0;
+					justify-content: center;
+				}
+
+				.header-cta-text {
+					display: none;
+				}
 			}
 
 			body.mobile-menu-open {
@@ -863,12 +914,12 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 			<header class="site-header" id="site-header">
 				<div class="header-inner">
 					<a class="header-brand" href="/" aria-label="Terry Built home">
-						<Image src={TerryBuiltLogo} alt="Terry Built" />
+						<Image src={TerryBuiltLogo} alt="Terry Built" widths={[320, 640]} width={640} sizes="170px" />
 					</a>
 					<div class="header-actions">
-						<a class="header-cta" href="tel:+12087191944">
+						<a class="header-cta" href="tel:+12087191944" aria-label="Call 208-719-1944">
 							<Phone size={14} />
-							208-719-1944
+							<span class="header-cta-text">208-719-1944</span>
 						</a>
 						<button class="header-burger" onclick="window.burgerTime && window.burgerTime(true)" aria-label="Open menu">
 							<span></span>
@@ -885,7 +936,7 @@ const ogImageUrl = new URL(ogImage, Astro.url).href;
 			<footer class="site-footer">
 				<div class="footer-inner">
 					<div class="footer-brand">
-						<Image src={TerryBuiltLogo} alt="Terry Built" class="footer-logo" />
+						<Image src={TerryBuiltLogo} alt="Terry Built" class="footer-logo" widths={[320, 640]} width={640} sizes="170px" />
 						<p class="footer-tagline">Licensed &amp; insured contractor serving North Idaho. Every job gets our best.</p>
 					</div>
 					<div class="footer-col">

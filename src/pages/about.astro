@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { Image } from "astro:assets";
+import { WIDTHS, maxWidth, HALF_WIDTH_SIZES } from "../lib/projectImages";
 import MAtthewandNatalie from "../images/MAtthewandNatalie.JPEG";
 ---
 
@@ -19,7 +20,7 @@ import MAtthewandNatalie from "../images/MAtthewandNatalie.JPEG";
 	<section class="about-body">
 		<div class="split content-split">
 			<div class="about-image">
-				<Image src={MAtthewandNatalie} alt="Matthew and Natalie" loading="lazy" />
+				<Image src={MAtthewandNatalie} widths={WIDTHS.card} width={maxWidth(WIDTHS.card)} sizes={HALF_WIDTH_SIZES} alt="Matthew and Natalie" loading="lazy" />
 			</div>
 			<div class="about-copy">
 				<span class="eyebrow">About Terry Built LLC</span>

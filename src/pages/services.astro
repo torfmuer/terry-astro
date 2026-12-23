@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { WIDTHS, maxWidth, HALF_WIDTH_SIZES } from "../lib/projectImages";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CoolButton from "../components/coolButton.astro";
 import Sunburst10 from "../images/Sunburst10.JPG";
@@ -53,14 +54,14 @@ import Yurt12 from "../images/Yurt12.jpg";
 			</div>
 		</div>
 		<div class="service-image">
-			<Image src={Sunburst10} alt="Completed bathroom remodel with travertine surround and antique vanity" loading="lazy" />
+			<Image src={Sunburst10} widths={WIDTHS.card} width={maxWidth(WIDTHS.card)} sizes={HALF_WIDTH_SIZES} alt="Completed bathroom remodel with travertine surround and antique vanity" loading="lazy" />
 		</div>
 	</section>
 
 	<!-- Service 2: Exterior Enhancements -->
 	<section class="service-block textured-panel service-panel--diagonal">
 		<div class="service-image">
-			<Image src={Bradbury9} alt="Completed lean-to with adventure van parked inside" loading="lazy" />
+			<Image src={Bradbury9} widths={WIDTHS.card} width={maxWidth(WIDTHS.card)} sizes={HALF_WIDTH_SIZES} alt="Completed lean-to with adventure van parked inside" loading="lazy" />
 		</div>
 		<div class="service-content">
 			<div class="section-title">
@@ -115,14 +116,14 @@ import Yurt12 from "../images/Yurt12.jpg";
 			</div>
 		</div>
 		<div class="service-image">
-			<Image src={Wallace11} alt="Completed commercial school common area lounge" loading="lazy" />
+			<Image src={Wallace11} widths={WIDTHS.card} width={maxWidth(WIDTHS.card)} sizes={HALF_WIDTH_SIZES} alt="Completed commercial school common area lounge" loading="lazy" />
 		</div>
 	</section>
 
 	<!-- Service 4: Additions & Structures -->
 	<section class="service-block textured-panel service-panel--diagonal">
 		<div class="service-image">
-			<Image src={Yurt12} alt="Completed yurt interior with concrete countertops and wood ceiling" loading="lazy" />
+			<Image src={Yurt12} widths={WIDTHS.card} width={maxWidth(WIDTHS.card)} sizes={HALF_WIDTH_SIZES} alt="Completed yurt interior with concrete countertops and wood ceiling" loading="lazy" />
 		</div>
 		<div class="service-content">
 			<div class="section-title">

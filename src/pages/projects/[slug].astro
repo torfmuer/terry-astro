@@ -1,23 +1,51 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { ChevronLeft, ChevronRight, X, ArrowLeft, Expand } from "@lucide/astro";
 import { allProjects } from "../../data/projects";
+import { projectImage, responsiveSources, WIDTHS, maxWidth } from "../../lib/projectImages";
 
 export function getStaticPaths() {
 	return allProjects.map((p) => ({ params: { slug: p.slug } }));
 }
-
-const images = import.meta.glob<{ default: ImageMetadata }>('/src/images/*.{JPG,jpg,jpeg,png,JPEG}', { eager: true });
 
 const { slug } = Astro.params;
 const project = allProjects.find((p) => p.slug === slug)!;
 const currentIndex = allProjects.findIndex((p) => p.slug === slug);
 const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
 const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null;
+
+// The photos are 12-megapixel phone originals. This page used to show every one of them
+// at full size (three times over), which crashed phones. Now each photo comes in a few
+// sizes, and only the slide on screen plus its neighbours are downloaded (see script).
+
+// Slideshow width: full width on phones, 3/5 of the content width beside the text above 800px.
+const SLIDE_SIZES = "(max-width: 800px) calc(100vw - 30px), (max-width: 1200px) calc((100vw - 62px) * 0.6), 677px";
+
+const gallery = await Promise.all(
+	project.gallery.map(async (item) => {
+		const meta = projectImage(item.src);
+		const ar = meta.width / meta.height;
+		// Enlarged view: fits inside 90vw x 85vh, keeping the shape of the photo. On screens
+		// narrower than that shape it is width-limited (90vw), otherwise height-limited.
+		// (Keep the math outside the template string: Astro's compiler misreads a division
+		// inside one and breaks the page.)
+		const shapeBreak = Math.round(ar * 944);
+		const heightVh = Math.round(ar * 85);
+		return {
+			...item,
+			meta,
+			...(await responsiveSources(meta, WIDTHS.slide)),
+			lightboxSizes: `(max-aspect-ratio: ${shapeBreak}/1000) 90vw, ${heightVh}vh`,
+		};
+	}),
+);
+
+// Link previews (texts, Facebook) show the finished project.
+const ogImage = await getImage({ src: gallery[gallery.length - 1].meta, width: 1200, format: "jpg" });
 ---
 
-<SiteLayout title={`${project.title} | Terry Built LLC`} description={project.description}>
+<SiteLayout title={`${project.title} | Terry Built LLC`} description={project.description} ogImage={ogImage.src}>
 
 	<!-- Two-column: Info + Gallery -->
 	<section class="project-top">
@@ -49,9 +77,32 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 					<ChevronLeft size="20" />
 				</button>
 				<div class="gallery-viewport" id="gallery-open-lightbox">
-					{project.gallery.map((img, i) => (
+					{gallery.map((img, i) => (
 						<div class={`gallery-slide ${i === 0 ? 'is-active' : ''}`} data-index={i}>
-							<Image src={images[img.src]?.default} alt={img.alt} loading={i === 0 ? "eager" : "lazy"} />
+							{i === 0 ? (
+								<img
+									src={img.src}
+									srcset={img.srcset}
+									data-src={img.src}
+									data-srcset={img.srcset}
+									sizes={SLIDE_SIZES}
+									width={img.width}
+									height={img.height}
+									alt={img.alt}
+									fetchpriority="high"
+									decoding="async"
+								/>
+							) : (
+								<img
+									data-src={img.src}
+									data-srcset={img.srcset}
+									sizes={SLIDE_SIZES}
+									width={img.width}
+									height={img.height}
+									alt={img.alt}
+									decoding="async"
+								/>
+							)}
 							<span class="gallery-label">{img.label}</span>
 						</div>
 					))}
@@ -64,9 +115,16 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 				</button>
 			</div>
 			<div class="gallery-thumbs">
-				{project.gallery.map((img, i) => (
+				{gallery.map((img, i) => (
 					<button class={`thumb ${i === 0 ? 'is-active' : ''}`} data-index={i} aria-label={`View ${img.label}`}>
-						<Image src={images[img.src]?.default} alt={img.alt} loading="lazy" />
+						<Image
+							src={img.meta}
+							alt={img.alt}
+							widths={WIDTHS.strip}
+							width={maxWidth(WIDTHS.strip)}
+							sizes="64px"
+							loading="lazy"
+						/>
 					</button>
 				))}
 			</div>
@@ -83,9 +141,17 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 			<ChevronLeft size="28" />
 		</button>
 		<div class="lightbox-content">
-			{project.gallery.map((img, i) => (
+			{gallery.map((img, i) => (
 				<div class={`lightbox-slide ${i === 0 ? 'is-active' : ''}`} data-index={i}>
-					<Image src={images[img.src]?.default} alt={img.alt} />
+					<img
+						data-src={img.src}
+						data-srcset={img.srcset}
+						sizes={img.lightboxSizes}
+						width={img.width}
+						height={img.height}
+						alt={img.alt}
+						decoding="async"
+					/>
 					<span class="lightbox-label">{img.label}</span>
 				</div>
 			))}
@@ -583,24 +649,72 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 </style>
 
 <script>
+	// --- Loading ---
+	// Photos load on demand: only the slide on screen and the ones either side of it are
+	// downloaded, and slides further away are emptied again, so a phone never holds every
+	// full-size photo in memory at once (which is what used to crash it).
+	const imgOf = (el: Element | undefined) => el?.querySelector<HTMLImageElement>("img") ?? null;
+
+	function load(img: HTMLImageElement | null) {
+		if (!img || !img.dataset.srcset || img.hasAttribute("srcset")) return;
+		img.srcset = img.dataset.srcset;
+		if (img.dataset.src) img.src = img.dataset.src;
+	}
+
+	function unload(img: HTMLImageElement | null) {
+		if (!img || !img.dataset.srcset || !img.hasAttribute("srcset")) return;
+		img.removeAttribute("srcset");
+		img.removeAttribute("src");
+	}
+
+	// Resolves once the photo can be shown, or after 1.5s so a slow connection never
+	// freezes the slideshow (the photo then appears as soon as it arrives).
+	function whenReady(img: HTMLImageElement | null): Promise<unknown> {
+		if (!img || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
+		return Promise.race([img.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 1500))]);
+	}
+
+	// Loads the photos either side of the given slide and, once the crossfade is over, empties
+	// every slide that isn't the current one or a neighbour.
+	function nearbyKeeper(items: NodeListOf<HTMLElement>) {
+		let timer = 0;
+		const wrap = (i: number) => (i + items.length) % items.length;
+		return (index: number) => {
+			load(imgOf(items[wrap(index + 1)]));
+			load(imgOf(items[wrap(index - 1)]));
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => {
+				const keep = [wrap(index - 1), index, wrap(index + 1)];
+				items.forEach((el, i) => {
+					if (!keep.includes(i)) unload(imgOf(el));
+				});
+			}, 600);
+		};
+	}
+
 	// --- Inline gallery ---
 	const slides = document.querySelectorAll<HTMLElement>(".gallery-slide");
 	const thumbs = document.querySelectorAll<HTMLButtonElement>(".thumb");
 	const prevBtn = document.querySelector(".gallery-prev") as HTMLButtonElement;
 	const nextBtn = document.querySelector(".gallery-next") as HTMLButtonElement;
+	const keepSlidesNearby = nearbyKeeper(slides);
 	let current = 0;
+	let slideToken = 0;
 
 	function goTo(index: number) {
 		if (index < 0) index = slides.length - 1;
 		if (index >= slides.length) index = 0;
-		slides.forEach((s) => s.classList.remove("is-active"));
-		thumbs.forEach((t) => t.classList.remove("is-active"));
-		slides[index]?.classList.add("is-active");
-		thumbs[index]?.classList.add("is-active");
 		current = index;
-		// Sync lightbox
-		lbSlides.forEach((s) => s.classList.remove("is-active"));
-		lbSlides[index]?.classList.add("is-active");
+		thumbs.forEach((t, i) => t.classList.toggle("is-active", i === index));
+		// Keep the current photo up until the next one is ready, then crossfade.
+		const img = imgOf(slides[index]);
+		load(img);
+		const token = ++slideToken;
+		whenReady(img).then(() => {
+			if (token !== slideToken) return;
+			slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+			keepSlidesNearby(index);
+		});
 	}
 
 	prevBtn?.addEventListener("click", () => goTo(current - 1));
@@ -613,6 +727,11 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 		});
 	});
 
+	// After the page has loaded, fetch the neighbours of whichever photo is showing so
+	// the first tap on an arrow is instant.
+	if (document.readyState === "complete") keepSlidesNearby(current);
+	else window.addEventListener("load", () => keepSlidesNearby(current), { once: true });
+
 	// --- Lightbox ---
 	const lightbox = document.getElementById("lightbox")!;
 	const lbSlides = document.querySelectorAll<HTMLElement>(".lightbox-slide");
@@ -621,33 +740,44 @@ const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentI
 	const lbClose = document.querySelector(".lightbox-close") as HTMLButtonElement;
 	const lbBackdrop = document.querySelector(".lightbox-backdrop") as HTMLElement;
 	const viewport = document.getElementById("gallery-open-lightbox")!;
+	const keepLbNearby = nearbyKeeper(lbSlides);
+	let lbToken = 0;
+
+	function showLbSlide(index: number) {
+		lbSlides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+		keepLbNearby(index);
+	}
 
 	function openLightbox() {
 		lightbox.classList.add("is-open");
 		lightbox.setAttribute("aria-hidden", "false");
 		document.body.style.overflow = "hidden";
-		// Sync to current slide
-		lbSlides.forEach((s) => s.classList.remove("is-active"));
-		lbSlides[current]?.classList.add("is-active");
+		// Sync to current slide; the enlarged photo appears as soon as it has loaded.
+		lbToken++;
+		load(imgOf(lbSlides[current]));
+		showLbSlide(current);
 	}
 
 	function closeLightbox() {
 		lightbox.classList.remove("is-open");
 		lightbox.setAttribute("aria-hidden", "true");
 		document.body.style.overflow = "";
+		lbToken++;
+		// Free the enlarged photos, then bring the page slideshow to the photo last viewed.
+		lbSlides.forEach((s) => unload(imgOf(s)));
+		goTo(current);
 	}
 
 	function lbGoTo(index: number) {
 		if (index < 0) index = lbSlides.length - 1;
 		if (index >= lbSlides.length) index = 0;
-		lbSlides.forEach((s) => s.classList.remove("is-active"));
-		lbSlides[index]?.classList.add("is-active");
 		current = index;
-		// Sync inline gallery
-		slides.forEach((s) => s.classList.remove("is-active"));
-		thumbs.forEach((t) => t.classList.remove("is-active"));
-		slides[index]?.classList.add("is-active");
-		thumbs[index]?.classList.add("is-active");
+		const img = imgOf(lbSlides[index]);
+		load(img);
+		const token = ++lbToken;
+		whenReady(img).then(() => {
+			if (token === lbToken) showLbSlide(index);
+		});
 	}
 
 	viewport?.addEventListener("click", openLightbox);
